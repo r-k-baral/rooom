@@ -1,13 +1,15 @@
-import CallList from "@/components/CallList";
+import { Metadata } from 'next';
 
-const PreviousPage = () => {
-  return (
-    <section className="flex size-full flex-col gap-10 text-white">
-      <h1 className="text-3xl font-bold">Previous Calls</h1>
+import CallList from '@/components/CallList';
+import PageTitle from '@/components/PageTitle';
 
-      <CallList type="ended" />
-    </section>
-  );
-};
+export const metadata: Metadata = { title: 'Previous' };
+
+const PreviousPage = () => (
+  <>
+    <PageTitle>Previous</PageTitle>
+    <CallList type="ended" />
+  </>
+);
 
 export default PreviousPage;

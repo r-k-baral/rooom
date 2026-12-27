@@ -19,30 +19,16 @@ const config = {
     },
     extend: {
       colors: {
-        dark: {
-          1: '#1C1F2E',
-          2: 'rgb(103 219 177)',
-          3: '#252A41',
-          4: '#1E2757',
-          5: 'rgb(9 11 9)',
-        },
-        blue: {
-          1: 'rgb(192 46 198)',
-        },
-        sky: {
-          1: '#C9DDFF',
-          2: '#ECF0FF',
-          3: '#F5FCFF',
-        },
-        orange: {
-          1: '#FF742E',
-        },
-        purple: {
-          1: 'rgb(44 189 52)',
-        },
-        yellow: {
-          1: '#F9A90E',
-        },
+        wine: '#4A0E1C',
+        deep: '#2B0710',
+        blush: '#F0DCD9',
+        wood: '#E2B07F',
+        muted: '#7A4650',
+        line: '#DBCFD1',
+        danger: '#B3202F',
+      },
+      fontFamily: {
+        sans: ['var(--font-commissioner)', 'Arial', 'sans-serif'],
       },
       keyframes: {
         'accordion-down': {
@@ -57,13 +43,6 @@ const config = {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-      },
-      backgroundImage: {
-        hero: "url('/images/hero-background.jpg')",
-        ram:  "url('/images/logo-app.png')",
-        ckm: "url('/images/meet-app.png')",
-        mar: "url('/images/sch-app.png')",
-        rec: "url('/images/rec-app.png')"
       },
     },
   },

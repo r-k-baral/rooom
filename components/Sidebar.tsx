@@ -1,45 +1,57 @@
 'use client';
-import Image from 'next/image';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 
-import { sidebarLinks } from '@/constants';
+import { useEffect, useState } from 'react';
+import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+
+import NavLinks from './NavLinks';
 import { cn } from '@/lib/utils';
 
+const STORAGE_KEY = 'room-sidebar-closed';
+
+/** Shows icons only on tablets, and on computers when the user closes it. */
 const Sidebar = () => {
-  const pathname = usePathname();
+  const [isClosed, setIsClosed] = useState(false);
+
+  useEffect(() => {
+    try {
+      setIsClosed(localStorage.getItem(STORAGE_KEY) === 'true');
+    } catch {
+      // Without browser storage the menu starts open
+    }
+  }, []);
+
+  const toggle = () => {
+    setIsClosed(!isClosed);
+    try {
+      localStorage.setItem(STORAGE_KEY, String(!isClosed));
+    } catch {
+      // The menu still works, but the choice is not remembered
+    }
+  };
+
+  const Icon = isClosed ? PanelLeftOpen : PanelLeftClose;
+  const label = isClosed ? 'Open menu' : 'Close menu';
 
   return (
-    <section className="sticky left-0 top-0 flex h-screen w-fit flex-col  justify-between  bg-dark-5 p-6 pt-28 text-white max-sm:hidden lg:w-[264px]">
-      <div className="flex flex-1 flex-col gap-6">
-        {sidebarLinks.map((item) => {
-          const isActive = pathname === item.route || pathname.startsWith(`${item.route}/`);
-          
-          return (
-            <Link
-              href={item.route}
-              key={item.label}
-              className={cn(
-                'flex gap-4 items-center p-4 rounded-lg justify-start',
-                {
-                  'bg-blue-1': isActive,
-                }
-              )}
-            >
-              <Image
-                src={item.imgURL}
-                alt={item.label}
-                width={24}
-                height={24}
-              />
-              <p className="text-lg font-semibold max-lg:hidden">
-                {item.label}
-              </p>
-            </Link>
-          );
-        })}
-      </div>
-    </section>
+    <aside
+      className={cn(
+        'sticky top-[72px] flex h-[calc(100dvh-72px)] shrink-0 flex-col overflow-y-auto overflow-x-hidden bg-wine p-3 transition-[width] duration-200 motion-reduce:transition-none max-sm:hidden',
+        isClosed ? 'lg:w-[78px]' : 'lg:w-[248px]',
+      )}
+    >
+      <NavLinks labels={isClosed ? 'hidden' : 'desktop'} />
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={label}
+        aria-expanded={!isClosed}
+        title={isClosed ? label : undefined}
+        className="mt-auto flex min-h-[52px] shrink-0 items-center gap-4 whitespace-nowrap px-4 text-[17px] font-medium text-blush transition-colors hover:bg-white/10 max-lg:hidden"
+      >
+        <Icon className="size-[22px] shrink-0" strokeWidth={1.8} aria-hidden />
+        {!isClosed && label}
+      </button>
+    </aside>
   );
 };
 

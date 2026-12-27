@@ -1,9 +1,10 @@
+import { Metadata } from 'next';
 import { SignIn } from '@clerk/nextjs';
 
-export default function SiginInPage() {
-  return (
-    <main className="flex h-screen w-full items-center justify-center">
-      <SignIn />
-    </main>
-  );
+import { clerkForm } from '@/constants/clerk';
+
+export const metadata: Metadata = { title: 'Log in' };
+
+export default function SignInPage() {
+  return <SignIn appearance={clerkForm} />;
 }

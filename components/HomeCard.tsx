@@ -1,36 +1,64 @@
-'use client';
-
-import Image from 'next/image';
+import { ArrowRight, LucideIcon } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 
 interface HomeCardProps {
-  className?: string;
-  img: string;
+  icon: LucideIcon;
   title: string;
   description: string;
-  handleClick?: () => void;
+  // The main action is a piece of wood, the others are plain rows
+  isMain?: boolean;
+  handleClick: () => void;
 }
 
-const HomeCard = ({ className, img, title, description, handleClick }: HomeCardProps) => {
-  return (
-    <section
-      className={cn(
-        'bg-ram bg-cover px-4 py-6 flex flex-col justify-between w-full xl:max-w-[270px] min-h-[260px] rounded-[14px] cursor-pointer',
-        className
-      )}
-      onClick={handleClick}
-    >
-      <div className="flex-center glassmorphism size-12 rounded-[10px]">
-        <Image src={img} alt="meeting" width={27} height={27} />
-      </div>
-      
-      <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-bold">{title}</h1>
-        <p className="text-lg font-normal">{description}</p>
-      </div>
-    </section>
-  );
-};
+const HomeCard = ({
+  icon: Icon,
+  title,
+  description,
+  isMain = false,
+  handleClick,
+}: HomeCardProps) => (
+  <button
+    type="button"
+    onClick={handleClick}
+    className={cn(
+      'group flex w-full text-left',
+      isMain
+        ? 'wood min-h-[220px] flex-col justify-between gap-8 p-6 transition-transform duration-200 active:translate-x-[3px] active:translate-y-[3px] sm:min-h-[270px] sm:p-8'
+        : 'items-center gap-5 border-b border-line py-5 transition-colors hover:bg-blush sm:px-3',
+    )}
+  >
+    <Icon
+      className={cn('shrink-0', isMain ? 'size-10' : 'size-7 text-wine')}
+      strokeWidth={1.6}
+      aria-hidden
+    />
+    <span className="min-w-0 flex-1 last:flex-none">
+      <span
+        className={cn(
+          'display block',
+          isMain ? 'engraved text-[44px] sm:text-[68px]' : 'text-[23px]',
+        )}
+      >
+        {title}
+      </span>
+      <span
+        className={cn(
+          'mt-1 block',
+          isMain ? 'text-lg font-medium' : 'text-muted',
+        )}
+      >
+        {description}
+      </span>
+    </span>
+    {!isMain && (
+      <ArrowRight
+        className="size-6 shrink-0 text-wine transition-transform group-hover:translate-x-1"
+        strokeWidth={1.8}
+        aria-hidden
+      />
+    )}
+  </button>
+);
 
 export default HomeCard;

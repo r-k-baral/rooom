@@ -1,36 +1,21 @@
+import {
+  CalendarDays,
+  CalendarRange,
+  Disc,
+  DoorOpen,
+  History,
+  House,
+  ListTodo,
+  NotebookPen,
+} from 'lucide-react';
+
 export const sidebarLinks = [
-  {
-    imgURL: '/icons/Home.svg',
-    route: '/',
-    label: 'Home',
-  },
-
-  {
-    imgURL: '/icons/upcoming.svg',
-    route: '/upcoming',
-    label: 'Upcoming',
-  },
-  {
-    imgURL: '/icons/previous.svg',
-    route: '/previous',
-    label: 'Previous',
-  },
-  {
-    imgURL: '/icons/Video.svg',
-    route: '/recordings',
-    label: 'Recordings',
-  },
-  {
-    imgURL: '/icons/add-personal.svg',
-    route: '/personal-room',
-    label: 'Personal Room',
-  },
-];
-
-export const avatarImages = [
-  '/images/avatar-1.jpeg',
-  '/images/avatar-2.jpeg',
-  '/images/avatar-3.png',
-  '/images/avatar-4.png',
-  '/images/avatar-5.png',
+  { icon: House, route: '/', label: 'Home' },
+  { icon: ListTodo, route: '/tasks', label: 'Tasks' },
+  { icon: NotebookPen, route: '/notes', label: 'Notes' },
+  { icon: CalendarRange, route: '/calendar', label: 'Calendar' },
+  { icon: CalendarDays, route: '/upcoming', label: 'Upcoming' },
+  { icon: History, route: '/previous', label: 'Previous' },
+  { icon: Disc, route: '/recordings', label: 'Recordings' },
+  { icon: DoorOpen, route: '/personal-room', label: 'Personal room' },
 ];

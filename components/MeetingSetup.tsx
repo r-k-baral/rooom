@@ -9,80 +9,135 @@ import {
 
 import Alert from './Alert';
 import { Button } from './ui/button';
+import { formatDateTime } from '@/lib/meetings';
 
-const MeetingSetup = ({
-  setIsSetupComplete,
-}: {
-  setIsSetupComplete: (value: boolean) => void;
-}) => {
+// setTimeout can't wait longer than this
+const MAX_TIMEOUT_MS = 2 ** 31 - 1;
+
+const MeetingSetup = ({ onJoined }: { onJoined: () => void }) => {
   // https://getstream.io/video/docs/react/guides/call-and-participant-state/#call-state
   const { useCallEndedAt, useCallStartsAt } = useCallStateHooks();
-  const callStartsAt = useCallStartsAt();
-  const callEndedAt = useCallEndedAt();
-  const callTimeNotArrived =
-    callStartsAt && new Date(callStartsAt) > new Date();
-  const callHasEnded = !!callEndedAt;
+  const startsAt = useCallStartsAt()?.getTime();
+  const hasEnded = !!useCallEndedAt();
+  const [now, setNow] = useState(() => Date.now());
+  const isTooEarly = !!startsAt && startsAt > now;
 
+  // Opens the setup screen by itself when the start time comes
+  useEffect(() => {
+    if (!isTooEarly) return;
+    const timer = setTimeout(
+      () => setNow(Date.now()),
+      Math.min(Math.max(startsAt - Date.now(), 0) + 50, MAX_TIMEOUT_MS),
+    );
+    return () => clearTimeout(timer);
+  }, [isTooEarly, startsAt, now]);
+
+  if (hasEnded)
+    return (
+      <Alert title="The host has ended the meeting" />
+    );
+
+  if (isTooEarly)
+    return (
+      <Alert
+        title="Your meeting has not started yet"
+        description={`It is scheduled for ${formatDateTime(new Date(startsAt))}. This page opens by itself when it starts.`}
+      />
+    );
+
+  return <DeviceSetup onJoined={onJoined} />;
+};
+
+const DeviceSetup = ({ onJoined }: { onJoined: () => void }) => {
   const call = useCall();
 
   if (!call) {
-    throw new Error(
-      'useStreamCall must be used within a StreamCall component.',
-    );
+    throw new Error('MeetingSetup must be used within a StreamCall component.');
   }
 
   // https://getstream.io/video/docs/react/ui-cookbook/replacing-call-controls/
-  const [isMicCamToggled, setIsMicCamToggled] = useState(false);
+  const [isMicCamOff, setIsMicCamOff] = useState(false);
+  const [deviceError, setDeviceError] = useState(false);
+  const [joinError, setJoinError] = useState(false);
+  const [isJoining, setIsJoining] = useState(false);
 
   useEffect(() => {
-    if (isMicCamToggled) {
-      call.camera.disable();
-      call.microphone.disable();
-    } else {
-      call.camera.enable();
-      call.microphone.enable();
+    let isActive = true;
+    const devices = [call.camera, call.microphone];
+
+    Promise.allSettled(
+      devices.map((device) => (isMicCamOff ? device.disable() : device.enable())),
+    ).then((results) => {
+      if (!isActive) return;
+      setDeviceError(
+        !isMicCamOff && results.some(({ status }) => status === 'rejected'),
+      );
+    });
+
+    return () => {
+      isActive = false;
+    };
+  }, [isMicCamOff, call]);
+
+  const join = async () => {
+    setIsJoining(true);
+    setJoinError(false);
+    try {
+      await call.join();
+      onJoined();
+    } catch (error) {
+      console.error('Could not join the call', error);
+      setJoinError(true);
+      setIsJoining(false);
     }
-  }, [isMicCamToggled, call.camera, call.microphone]);
-
-  if (callTimeNotArrived)
-    return (
-      <Alert
-        title={`Your Meeting has not started yet. It is scheduled for ${callStartsAt.toLocaleString()}`}
-      />
-    );
-
-  if (callHasEnded)
-    return (
-      <Alert
-        title="The call has been ended by the host"
-        iconUrl="/icons/call-ended.svg"
-      />
-    );
+  };
 
   return (
-    <div className="flex h-screen w-full flex-col items-center justify-center gap-3 text-white">
-      <h1 className="text-center text-2xl font-bold">Setup</h1>
-      <VideoPreview />
-      <div className="flex h-16 items-center justify-center gap-3">
-        <label className="flex items-center justify-center gap-2 font-medium">
+    <div className="wall flex min-h-dvh w-full flex-col items-center justify-center gap-7 p-5">
+      <h1 className="display text-center text-[34px] sm:text-5xl">
+        Check your camera
+      </h1>
+      {/* The frame is the O of the sign, opened up */}
+      <div className="wood setup-preview w-full max-w-[600px] rounded-[28px] p-3 sm:rounded-[36px] sm:p-4">
+        <VideoPreview />
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 font-medium">
           <input
             type="checkbox"
-            checked={isMicCamToggled}
-            onChange={(e) => setIsMicCamToggled(e.target.checked)}
+            className="size-5 accent-wood"
+            checked={isMicCamOff}
+            onChange={(e) => setIsMicCamOff(e.target.checked)}
           />
           Join with mic and camera off
         </label>
         <DeviceSettings />
       </div>
+      {deviceError && (
+        <p
+          role="alert"
+          className="max-w-[560px] border border-wood p-4 text-center font-medium text-white"
+        >
+          We can&apos;t use your camera or microphone. Allow them in your browser
+          settings and reload the page, or join with both switched off.
+        </p>
+      )}
+      {joinError && (
+        <p
+          role="alert"
+          className="max-w-[560px] border border-wood p-4 text-center font-medium text-white"
+        >
+          Could not join the meeting. Check your internet connection and try
+          again.
+        </p>
+      )}
       <Button
-        className="rounded-md bg-green-500 px-4 py-2.5"
-        onClick={() => {
-          call.join();
-
-          setIsSetupComplete(true);
-        }}
+        variant="light"
+        className="min-w-[200px]"
+        onClick={join}
+        disabled={isJoining}
       >
-        Join meeting
+        {isJoining ? 'Joining...' : 'Join meeting'}
       </Button>
     </div>
   );
