@@ -1,32 +1,22 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { SignedIn, UserButton } from '@clerk/nextjs';
 
 import MobileNav from './MobileNav';
+import RoomSign from './RoomSign';
 
 const Navbar = () => {
   return (
-    <nav className="flex-between fixed z-50 w-full bg-dark-2 px-6 py-4 lg:px-10">
-      <Link href="/" className="flex items-center gap-1">
-        <Image
-          src="/icons/logo.png"
-          width={32}
-          height={32}
-          alt="room logo"
-          className="max-sm:size-10"
-        />
-        <p className="text-[26px] font-extrabold text-white max-sm:hidden">
-          Room
-        </p>
+    <header className="flex-between sticky top-0 z-40 h-[72px] w-full bg-wine px-5 text-white sm:px-7">
+      <Link href="/" aria-label="Room home" className="py-2">
+        <RoomSign className="w-[104px]" />
       </Link>
-      <div className="flex-between gap-5">
+      <div className="flex items-center gap-4">
         <SignedIn>
-          <UserButton afterSignOutUrl="/sign-in" />
+          <UserButton />
         </SignedIn>
-
         <MobileNav />
       </div>
-    </nav>
+    </header>
   );
 };
 

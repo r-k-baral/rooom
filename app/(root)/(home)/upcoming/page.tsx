@@ -1,13 +1,15 @@
+import { Metadata } from 'next';
+
 import CallList from '@/components/CallList';
+import PageTitle from '@/components/PageTitle';
 
-const UpcomingPage = () => {
-  return (
-    <section className="flex size-full flex-col gap-10 text-white">
-      <h1 className="text-3xl font-bold">Upcoming Meeting</h1>
+export const metadata: Metadata = { title: 'Upcoming' };
 
-      <CallList type="upcoming" />
-    </section>
-  );
-};
+const UpcomingPage = () => (
+  <>
+    <PageTitle>Upcoming</PageTitle>
+    <CallList type="upcoming" />
+  </>
+);
 
 export default UpcomingPage;

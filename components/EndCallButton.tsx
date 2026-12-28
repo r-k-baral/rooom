@@ -1,18 +1,20 @@
 'use client';
 
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useCall, useCallStateHooks } from '@stream-io/video-react-sdk';
 
 import { Button } from './ui/button';
-import { useRouter } from 'next/navigation';
+import { useToast } from './ui/use-toast';
 
 const EndCallButton = () => {
   const call = useCall();
   const router = useRouter();
+  const { toast } = useToast();
+  const [isEnding, setIsEnding] = useState(false);
 
   if (!call)
-    throw new Error(
-      'useStreamCall must be used within a StreamCall component.',
-    );
+    throw new Error('EndCallButton must be used within a StreamCall component.');
 
   // https://getstream.io/video/docs/react/guides/call-and-participant-state/#participant-state-3
   const { useLocalParticipant } = useCallStateHooks();
@@ -26,13 +28,35 @@ const EndCallButton = () => {
   if (!isMeetingOwner) return null;
 
   const endCall = async () => {
-    await call.endCall();
-    router.push('/');
+    setIsEnding(true);
+    try {
+      await call.endCall();
+      router.push('/');
+    } catch (error) {
+      console.error('Could not end the meeting', error);
+      toast({
+        title: 'Could not end the meeting',
+        description: 'Please try again.',
+      });
+      setIsEnding(false);
+    }
   };
 
   return (
-    <Button onClick={endCall} className="bg-red-500">
-      End call for everyone
+    <Button
+      onClick={endCall}
+      disabled={isEnding}
+      size="sm"
+      className="border border-wood bg-transparent hover:bg-danger max-[479px]:px-2 lg:ml-6"
+    >
+      {isEnding ? (
+        'Ending...'
+      ) : (
+        <>
+          <span className="max-lg:hidden">End meeting for everyone</span>
+          <span className="lg:hidden">End for all</span>
+        </>
+      )}
     </Button>
   );
 };

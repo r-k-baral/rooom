@@ -1,11 +1,15 @@
 import { ReactNode } from 'react';
 
+import ReminderWatcher from '@/components/ReminderWatcher';
 import StreamVideoProvider from '@/providers/StreamClientProvider';
 
 const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {
   return (
     <main>
-      <StreamVideoProvider>{children}</StreamVideoProvider>
+      <StreamVideoProvider>
+        <ReminderWatcher />
+        {children}
+      </StreamVideoProvider>
     </main>
   );
 };

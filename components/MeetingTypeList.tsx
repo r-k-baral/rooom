@@ -1,185 +1,243 @@
-/* eslint-disable camelcase */
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useStreamVideoClient } from '@stream-io/video-react-sdk';
+import ReactDatePicker from 'react-datepicker';
+import { CalendarPlus, Disc, Link2, Video } from 'lucide-react';
 
 import HomeCard from './HomeCard';
 import MeetingModal from './MeetingModal';
-import { Call, useStreamVideoClient } from '@stream-io/video-react-sdk';
-import { useUser } from '@clerk/nextjs';
 import Loader from './Loader';
 import { Textarea } from './ui/textarea';
-import ReactDatePicker from 'react-datepicker';
-import { useToast } from './ui/use-toast';
 import { Input } from './ui/input';
+import { useToast } from './ui/use-toast';
+import { useCopyLink } from '@/hooks/useCopyLink';
+import {
+  createCall,
+  getMeetingLink,
+  getMeetingPath,
+  parseMeetingInput,
+} from '@/lib/meetings';
 
-const initialValues = {
-  dateTime: new Date(),
-  description: '',
-  link: '',
-};
+// The calendar opens inside the dialog, which may have to scroll to show it
+const showCalendar = () =>
+  requestAnimationFrame(() =>
+    document
+      .querySelector('.react-datepicker')
+      ?.scrollIntoView({ block: 'nearest' }),
+  );
 
-const MeetingTypeList = () => {
+type OpenDialog = 'schedule' | 'scheduled' | 'join' | 'instant';
+
+const MeetingTypeList = ({ onScheduled }: { onScheduled?: () => void }) => {
   const router = useRouter();
-  const [meetingState, setMeetingState] = useState<
-    'isScheduleMeeting' | 'isJoiningMeeting' | 'isInstantMeeting' | undefined
-  >(undefined);
-  const [values, setValues] = useState(initialValues);
-  const [callDetail, setCallDetail] = useState<Call>();
   const client = useStreamVideoClient();
-  const { user } = useUser();
   const { toast } = useToast();
+  const copyLink = useCopyLink();
 
-  const createMeeting = async () => {
-    if (!client || !user) return;
+  const [openDialog, setOpenDialog] = useState<OpenDialog>();
+  const [description, setDescription] = useState('');
+  const [startsAt, setStartsAt] = useState<Date | null>(null);
+  const [joinInput, setJoinInput] = useState('');
+  const [joinError, setJoinError] = useState('');
+  const [scheduledId, setScheduledId] = useState('');
+  const [isBusy, setIsBusy] = useState(false);
+  // State updates too late to stop a fast second click
+  const isCreating = useRef(false);
+
+  if (!client) return <Loader />;
+
+  // Every dialog starts empty, so nothing is left over from the last meeting
+  const open = (dialog: OpenDialog) => {
+    setDescription('');
+    setStartsAt(new Date(Date.now() + 15 * 60 * 1000));
+    setJoinInput('');
+    setJoinError('');
+    setOpenDialog(dialog);
+  };
+  const close = () => setOpenDialog(undefined);
+
+  const createMeeting = async (start: Date, text: string) => {
+    if (isCreating.current) return;
+    isCreating.current = true;
+    setIsBusy(true);
     try {
-      if (!values.dateTime) {
-        toast({ title: 'Please select a date and time' });
-        return;
-      }
       const id = crypto.randomUUID();
-      const call = client.call('default', id);
-      if (!call) throw new Error('Failed to create meeting');
-      const startsAt =
-        values.dateTime.toISOString() || new Date(Date.now()).toISOString();
-      const description = values.description || 'Instant Meeting';
-      await call.getOrCreate({
-        data: {
-          starts_at: startsAt,
-          custom: {
-            description,
-          },
-        },
-      });
-      setCallDetail(call);
-      if (!values.description) {
-        router.push(`/meeting/${call.id}`);
-      }
-      toast({
-        title: 'Meeting Created',
-      });
+      await createCall(client, id, start, text);
+      return id;
     } catch (error) {
       console.error(error);
-      toast({ title: 'Failed to create Meeting' });
+      toast({
+        title: 'Failed to create the meeting',
+        description: 'Please try again.',
+      });
+    } finally {
+      isCreating.current = false;
+      setIsBusy(false);
     }
   };
 
-  if (!client || !user) return <Loader />;
+  const startInstantMeeting = async () => {
+    const id = await createMeeting(new Date(), 'Instant Meeting');
+    if (id) router.push(getMeetingPath(id));
+  };
 
-  const meetingLink = `${process.env.NEXT_PUBLIC_BASE_URL}/meeting/${callDetail?.id}`;
+  const scheduleMeeting = async () => {
+    if (!startsAt) {
+      toast({ title: 'Please select a date and time' });
+      return;
+    }
+    if (startsAt.getTime() <= Date.now()) {
+      toast({ title: 'Please select a time in the future' });
+      return;
+    }
+    const id = await createMeeting(
+      startsAt,
+      description.trim() || 'Scheduled Meeting',
+    );
+    if (!id) return;
+    setScheduledId(id);
+    onScheduled?.();
+    setOpenDialog('scheduled');
+  };
+
+  const joinMeeting = () => {
+    const path = parseMeetingInput(joinInput);
+    if (!path) {
+      setJoinError('Enter a meeting ID or an invite link from this site.');
+      return;
+    }
+    router.push(path);
+  };
 
   return (
-    <section className="grid grid-cols-1 gap-10 md:grid-cols-2 xl:grid-cols-4">
+    <section aria-label="Meetings"
+      className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] xl:gap-12">
       <HomeCard
-        img="/icons/add-meeting.svg"
-        title="New Meeting"
+        isMain
+        icon={Video}
+        title="New meeting"
         description="Start an instant meeting"
-        handleClick={() => setMeetingState('isInstantMeeting')}
+        handleClick={() => open('instant')}
       />
-      <HomeCard
-        img="/icons/join-meeting.svg"
-        title="Join Meeting"
-        description="via invitation link"
-        className="bg-ckm bg-cover"
-        handleClick={() => setMeetingState('isJoiningMeeting')}
-      />
-      <HomeCard
-        img="/icons/schedule.svg"
-        title="Schedule Meeting"
-        description="Plan your meeting"
-        className="bg-mar bg-cover"
-        handleClick={() => setMeetingState('isScheduleMeeting')}
-      />
-      <HomeCard
-        img="/icons/recordings.svg"
-        title="View Recordings"
-        description="Meeting Recordings"
-        className="bg-rec bg-cover"
-        handleClick={() => router.push('/recordings')}
-      />
-      {/* <HomeCard
-        img="/icons/recordings.svg"
-        title="View Recordings"
-        description="Meeting Recordings"
-        className="bg-rec bg-cover"
-        handleClick={() => router.push('/recordings')}
-      /> */}
-      
-
-      {!callDetail ? (
-        <MeetingModal
-          isOpen={meetingState === 'isScheduleMeeting'}
-          onClose={() => setMeetingState(undefined)}
-          title="Create Meeting"
-          handleClick={createMeeting}
-        >
-          <div className="flex flex-col gap-2.5">
-            <label className="text-base font-normal leading-[22px] text-sky-2">
-              Add a description
-            </label>
-            <Textarea
-              className="border-none bg-dark-3 focus-visible:ring-0 focus-visible:ring-offset-0"
-              onChange={(e) =>
-                setValues({ ...values, description: e.target.value })
-              }
-            />
-          </div>
-          <div className="flex w-full flex-col gap-2.5">
-            <label className="text-base font-normal leading-[22.4px] text-sky-2">
-              Select Date and Time
-            </label>
-            <ReactDatePicker
-              selected={values.dateTime}
-              onChange={(date) => setValues({ ...values, dateTime: date! })}
-              showTimeSelect
-              timeFormat="HH:mm"
-              timeIntervals={15}
-              timeCaption="time"
-              dateFormat="MMMM d, yyyy h:mm aa"
-              className="w-full rounded bg-dark-3 p-2 focus:outline-none"
-            />
-          </div>
-        </MeetingModal>
-      ) : (
-        <MeetingModal
-          isOpen={meetingState === 'isScheduleMeeting'}
-          onClose={() => setMeetingState(undefined)}
-          title="Meeting Created"
-          handleClick={() => {
-            navigator.clipboard.writeText(meetingLink);
-            toast({ title: 'Link Copied' });
-          }}
-          image={'/icons/checked.svg'}
-          buttonIcon="/icons/copy.svg"
-          className="text-center"
-          buttonText="Copy Meeting Link"
+      <div>
+        <HomeCard
+          icon={Link2}
+          title="Join meeting"
+          description="Use an invitation link or a meeting ID"
+          handleClick={() => open('join')}
         />
-      )}
+        <HomeCard
+          icon={CalendarPlus}
+          title="Schedule meeting"
+          description="Pick a day and send the link"
+          handleClick={() => open('schedule')}
+        />
+        <HomeCard
+          icon={Disc}
+          title="View recordings"
+          description="Watch past meetings again"
+          handleClick={() => router.push('/recordings')}
+        />
+      </div>
 
       <MeetingModal
-        isOpen={meetingState === 'isJoiningMeeting'}
-        onClose={() => setMeetingState(undefined)}
-        title="Type the link here"
-        className="text-center"
-        buttonText="Join Meeting"
-        handleClick={() => router.push(values.link)}
+        isOpen={openDialog === 'schedule'}
+        onClose={close}
+        title="Schedule a meeting"
+        buttonText="Schedule meeting"
+        isBusy={isBusy}
+        handleClick={scheduleMeeting}
       >
-        <Input
-          placeholder="Meeting link"
-          onChange={(e) => setValues({ ...values, link: e.target.value })}
-          className="border-none bg-dark-3 focus-visible:ring-0 focus-visible:ring-offset-0"
-        />
+        <div className="flex flex-col gap-2.5">
+          <label
+            htmlFor="meeting-description"
+            className="font-medium"
+          >
+            Add a description
+          </label>
+          <Textarea
+            id="meeting-description"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        </div>
+        <div className="flex w-full flex-col gap-2.5">
+          <label
+            htmlFor="meeting-start"
+            className="font-medium"
+          >
+            Date and time
+          </label>
+          <ReactDatePicker
+            id="meeting-start"
+            selected={startsAt}
+            onChange={(date: Date | null) => setStartsAt(date)}
+            minDate={new Date()}
+            autoComplete="off"
+            showTimeSelect
+            timeFormat="h:mm aa"
+            timeIntervals={15}
+            timeCaption="Time"
+            onCalendarOpen={showCalendar}
+            dateFormat="MMMM d, yyyy h:mm aa"
+            className="h-12 w-full border border-muted bg-white px-3 text-base text-deep"
+            wrapperClassName="w-full"
+          />
+        </div>
       </MeetingModal>
 
       <MeetingModal
-        isOpen={meetingState === 'isInstantMeeting'}
-        onClose={() => setMeetingState(undefined)}
-        title="Start an Instant Meeting"
-        className="text-center"
-        buttonText="Start Meeting"
-        handleClick={createMeeting}
-      />
+        isOpen={openDialog === 'scheduled'}
+        onClose={close}
+        title="Meeting created"
+        handleClick={() => copyLink(getMeetingLink(scheduledId))}
+        buttonText="Copy meeting link"
+      >
+        <p>Send this link to your guests. They sign in and join from it.</p>
+        <p className="border border-line p-3 text-muted [overflow-wrap:anywhere]">
+          {scheduledId && getMeetingLink(scheduledId)}
+        </p>
+      </MeetingModal>
+
+      <MeetingModal
+        isOpen={openDialog === 'join'}
+        onClose={close}
+        title="Join a meeting"
+        buttonText="Join meeting"
+        handleClick={joinMeeting}
+      >
+        <div className="flex flex-col gap-2.5">
+          <Input
+            aria-label="Meeting link or ID"
+            aria-invalid={!!joinError}
+            aria-describedby={joinError ? 'join-error' : undefined}
+            placeholder="Meeting link or ID"
+            value={joinInput}
+            onChange={(e) => {
+              setJoinInput(e.target.value);
+              setJoinError('');
+            }}
+          />
+          {joinError && (
+            <p id="join-error" role="alert" className="font-medium text-danger">
+              {joinError}
+            </p>
+          )}
+        </div>
+      </MeetingModal>
+
+      <MeetingModal
+        isOpen={openDialog === 'instant'}
+        onClose={close}
+        title="Start an instant meeting"
+        buttonText="Start meeting"
+        isBusy={isBusy}
+        handleClick={startInstantMeeting}
+      >
+        <p>Your room opens now. You can check your camera before you join.</p>
+      </MeetingModal>
     </section>
   );
 };

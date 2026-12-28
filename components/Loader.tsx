@@ -1,16 +1,10 @@
-import Image from 'next/image';
-
-const Loader = () => {
-  return (
-    <div className="flex-center h-screen w-full">
-      <Image
-        src="/icons/loading-circle.svg"
-        alt="Loading..."
-        width={50}
-        height={50}
-      />
-    </div>
-  );
-};
+const Loader = () => (
+  <div role="status" className="flex-center min-h-[60vh] w-full">
+    <span className="wood loader-o flex-center">
+      <span className="size-[calc(100%-26px)] rounded-full bg-wine" />
+    </span>
+    <span className="sr-only">Loading...</span>
+  </div>
+);
 
 export default Loader;

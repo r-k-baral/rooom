@@ -1,85 +1,93 @@
-"use client";
+'use client';
 
-import { useUser } from "@clerk/nextjs";
-import { useStreamVideoClient } from "@stream-io/video-react-sdk";
-import { useRouter } from "next/navigation";
+import { useState } from 'react';
+import { useUser } from '@clerk/nextjs';
+import { useStreamVideoClient } from '@stream-io/video-react-sdk';
+import { useRouter } from 'next/navigation';
+import { Copy } from 'lucide-react';
 
-import { useGetCallById } from "@/hooks/useGetCallById";
-import { Button } from "@/components/ui/button";
-import { useToast } from "@/components/ui/use-toast";
-
-const Table = ({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) => {
-  return (
-    <div className="flex flex-col items-start gap-2 xl:flex-row">
-      <h1 className="text-base font-medium text-sky-1 lg:text-xl xl:min-w-32">
-        {title}:
-      </h1>
-      <h1 className="truncate text-sm font-bold max-sm:max-w-[320px] lg:text-xl">
-        {description}
-      </h1>
-    </div>
-  );
-};
+import Loader from '@/components/Loader';
+import PageTitle from '@/components/PageTitle';
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/components/ui/use-toast';
+import { useCopyLink } from '@/hooks/useCopyLink';
+import {
+  createCall,
+  getDisplayName,
+  getMeetingLink,
+  getMeetingPath,
+} from '@/lib/meetings';
 
 const PersonalRoom = () => {
   const router = useRouter();
   const { user } = useUser();
   const client = useStreamVideoClient();
   const { toast } = useToast();
+  const copyLink = useCopyLink();
+  const [isStarting, setIsStarting] = useState(false);
 
-  const meetingId = user?.id;
+  if (!client || !user) return <Loader />;
 
-  const { call } = useGetCallById(meetingId!);
+  const meetingId = user.id;
+  const meetingLink = getMeetingLink(meetingId, true);
 
   const startRoom = async () => {
-    if (!client || !user) return;
-
-    const newCall = client.call("default", meetingId!);
-
-    if (!call) {
-      await newCall.getOrCreate({
-        data: {
-          starts_at: new Date().toISOString(),
-        },
+    setIsStarting(true);
+    try {
+      // Creates the room the first time, and only opens it after that
+      await createCall(client, meetingId, new Date(), 'Personal Room');
+      router.push(getMeetingPath(meetingId, true));
+    } catch (error) {
+      console.error(error);
+      toast({
+        title: 'Could not start the meeting',
+        description: 'Please try again.',
       });
+      setIsStarting(false);
     }
-
-    router.push(`/meeting/${meetingId}?personal=true`);
   };
 
-  const meetingLink = `${process.env.NEXT_PUBLIC_BASE_URL}/meeting/${meetingId}?personal=true`;
-
   return (
-    <section className="flex size-full flex-col gap-10 text-white">
-      <h1 className="text-xl font-bold lg:text-3xl">Personal Meeting Room</h1>
-      <div className="flex w-full flex-col gap-8 xl:max-w-[900px]">
-        <Table title="Topic" description={`${user?.username}'s Meeting Room`} />
-        <Table title="Meeting ID" description={meetingId!} />
-        <Table title="Invite Link" description={meetingLink} />
+    <>
+      <PageTitle>Personal room</PageTitle>
+      <div className="grid gap-10 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] xl:items-center xl:gap-14">
+        <div className="wood flex min-h-[230px] min-w-0 flex-col justify-between gap-10 p-6 sm:min-h-[340px] sm:p-9">
+          <p className="text-lg font-semibold">Personal room</p>
+          <h2 className="display engraved line-clamp-3 text-[40px] [overflow-wrap:anywhere] sm:text-[68px]">
+            {getDisplayName(user)}
+          </h2>
+        </div>
+        <div className="flex min-w-0 flex-col gap-7">
+          <p className="max-w-[30em] text-lg">
+            This room is always yours and its link never changes. Give it to
+            people you meet often.
+          </p>
+          <dl className="border-b border-line">
+            <div className="border-t border-line py-4">
+              <dt className="font-semibold">Invite link</dt>
+              <dd className="mt-1 text-muted [overflow-wrap:anywhere]">
+                {meetingLink}
+              </dd>
+            </div>
+            <div className="border-t border-line py-4">
+              <dt className="font-semibold">Meeting ID</dt>
+              <dd className="mt-1 text-muted [overflow-wrap:anywhere]">
+                {meetingId}
+              </dd>
+            </div>
+          </dl>
+          <div className="flex flex-wrap gap-3">
+            <Button onClick={startRoom} disabled={isStarting}>
+              {isStarting ? 'Starting...' : 'Start meeting'}
+            </Button>
+            <Button variant="outline" onClick={() => copyLink(meetingLink)}>
+              <Copy className="size-[18px]" aria-hidden />
+              Copy invitation
+            </Button>
+          </div>
+        </div>
       </div>
-      <div className="flex gap-5">
-        <Button className="bg-blue-1" onClick={startRoom}>
-          Start Meeting
-        </Button>
-        <Button
-          className="bg-dark-3"
-          onClick={() => {
-            navigator.clipboard.writeText(meetingLink);
-            toast({
-              title: "Link Copied",
-            });
-          }}
-        >
-          Copy Invitation
-        </Button>
-      </div>
-    </section>
+    </>
   );
 };
 
