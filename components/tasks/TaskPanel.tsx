@@ -130,10 +130,10 @@ const TaskPanel = ({
           event.preventDefault();
           (event.currentTarget as HTMLElement).focus();
         }}
-        className="w-full border-l-0 p-0 text-deep outline-none sm:max-w-[560px]"
+        className="w-full border-l-0 p-0 text-ink outline-none sm:max-w-[560px]"
       >
         <form onSubmit={save} className="flex h-full flex-col">
-          <SheetTitle className="display flex h-[68px] shrink-0 items-center border-b border-line px-5 text-[26px] font-medium text-deep sm:px-8">
+          <SheetTitle className="display flex h-[68px] shrink-0 items-center border-b border-line px-5 text-[26px] font-medium text-ink sm:px-8">
             {onDelete ? 'Task' : 'New task'}
           </SheetTitle>
           <div className="flex min-h-0 flex-1 flex-col gap-7 overflow-y-auto p-5 sm:px-8 sm:py-7">
@@ -290,7 +290,7 @@ const TaskPanel = ({
               </label>
               <Textarea
                 id="task-notes"
-                className="min-h-[200px] resize-y bg-[repeating-linear-gradient(#fff_0_31px,#f0dcd9_31px_32px)] py-0 leading-8 [background-attachment:local]"
+                className="min-h-[200px] resize-y ruled py-0 leading-8 [background-attachment:local]"
                 placeholder="Write anything you need to remember"
                 maxLength={LIMITS.notes}
                 value={fields.notes}
@@ -308,7 +308,7 @@ const TaskPanel = ({
                       aria-label={`${item.text || 'Empty step'}: done`}
                       checked={item.isDone}
                       onChange={(e) => changeItem(i, { isDone: e.target.checked })}
-                      className="size-5 cursor-pointer accent-wine"
+                      className="size-5 cursor-pointer accent-primary"
                     />
                   </label>
                   <input
@@ -328,7 +328,7 @@ const TaskPanel = ({
                     onClick={() =>
                       change({ checklist: checklist.filter((_, other) => other !== i) })
                     }
-                    className="flex-center size-11 shrink-0 text-muted hover:bg-blush hover:text-wine"
+                    className="flex-center size-11 shrink-0 text-muted hover:bg-soft hover:text-primary"
                   >
                     <X className="size-5" aria-hidden />
                   </button>

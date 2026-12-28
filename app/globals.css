@@ -1,3 +1,5 @@
+@import './themes.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,9 +10,9 @@
   box-sizing: border-box;
 }
 
-/* One focus ring that is visible on white, wine and wood */
+/* One focus ring that is visible in every theme */
 :focus-visible {
-  outline: 3px solid #b56a2a;
+  outline: 3px solid rgb(var(--focus));
   outline-offset: 2px;
 }
 
@@ -26,34 +28,122 @@
 
   /* The office wall behind the sign */
   .wall {
-    color: #f0dcd9;
-    background: #3d0a16
+    color: rgb(var(--on-wall));
+    background: rgb(var(--wall-3))
       radial-gradient(
         120% 95% at 22% -8%,
-        #74202f 0,
-        #561221 38%,
-        #3d0a16 78%,
-        #320812 100%
+        rgb(var(--wall-1)) 0,
+        rgb(var(--wall-2)) 38%,
+        rgb(var(--wall-3)) 78%,
+        rgb(var(--wall-4)) 100%
       );
   }
 
-  /* A piece of real cherry wood with a cut edge */
-  .wood {
-    background: #e2b07f url('/images/wood-cherry.jpg') -200px -60px / 1400px;
-    color: #3b0a16;
-    box-shadow:
-      inset 1px 1px 0 #ffe3c2,
-      1px 1px 0 #8f5c33,
-      2px 2px 0 #8f5c33,
-      3px 3px 0 #8f5c33,
-      4px 4px 0 #8f5c33,
-      10px 13px 14px #1c030959;
+  .wall :focus-visible {
+    outline-color: rgb(var(--on-wall));
+  }
+
+  /* A piece of what the sign is made of, with a cut edge */
+  .plate {
+    background-color: var(--plate-base, rgb(var(--wood)));
+    background-image: var(--plate-material, var(--material));
+    background-position: var(--fit-position, -200px -60px);
+    background-size: var(--fit, 1400px);
+    color: rgb(var(--on-wood));
+    box-shadow: var(
+      --plate-shadow,
+      inset 1px 1px 0 rgb(var(--wood-light)),
+      1px 1px 0 rgb(var(--wood-edge)),
+      2px 2px 0 rgb(var(--wood-edge)),
+      3px 3px 0 rgb(var(--wood-edge)),
+      4px 4px 0 rgb(var(--wood-edge)),
+      10px 13px 14px rgb(var(--shadow) / 0.35)
+    );
   }
 
   .engraved {
-    text-shadow:
-      1px 1px 0 #ffe2c2,
-      -0.5px -1px 0 #1a0206;
+    text-shadow: var(
+      --engraving,
+      1px 1px 0 rgb(var(--cut-light)),
+      -0.5px -1px 0 rgb(var(--cut-dark))
+    );
+  }
+
+  /* One letter of the sign */
+  .letter-face {
+    position: absolute;
+    inset: 0;
+  }
+
+  .letter-face i {
+    position: absolute;
+    inset: 0;
+    background-color: var(--material-base, rgb(var(--wood)));
+    background-image: var(--material);
+    background-position: var(--fit-position, var(--board-position));
+    background-size: var(--fit, auto 310%);
+    transform: var(--letter-turn, var(--board-turn));
+  }
+
+  .letter-face svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgb(var(--wood-light));
+    opacity: var(--shine, 0.7);
+  }
+
+  /* The whole sign. The small logo is flat in the themes without wood. */
+  .sign {
+    filter: var(
+      --sign-filter,
+      drop-shadow(1px 1px 0 rgb(var(--wood-edge)))
+        drop-shadow(1px 1px 0 rgb(var(--wood-edge)))
+        drop-shadow(1px 1px 0 rgb(var(--wood-edge)))
+        drop-shadow(1px 1px 0 rgb(var(--wood-edge)))
+        drop-shadow(4px 8px 4px rgb(var(--shadow) / 0.69))
+    );
+  }
+
+  .sign-small {
+    filter: var(
+      --logo-filter,
+      drop-shadow(1px 1px 0 rgb(var(--wood-edge)))
+        drop-shadow(1px 2px 1px rgb(var(--shadow) / 0.69))
+    );
+  }
+
+  .wall .sign-small {
+    --logo: var(--logo-on-wall);
+  }
+
+  .sign-small .letter-face i {
+    background-image: var(--logo, var(--material));
+  }
+
+  .sign-small .letter-face svg {
+    display: var(--logo-line, block);
+  }
+
+  /* The O in the theme list. A plain colour, so that no wood pictures load. */
+  .theme-o {
+    width: 34px;
+    height: 40px;
+    border: 1px solid rgb(var(--wood-light));
+    border-radius: 17px;
+    background: rgb(var(--night));
+    box-shadow:
+      inset 0 0 0 9px rgb(var(--wood)),
+      2px 2px 0 rgb(var(--wood-edge));
+  }
+
+  /* Writing paper with lines */
+  .ruled {
+    background-image: repeating-linear-gradient(
+      transparent 0 31px,
+      rgb(var(--soft)) 31px 32px
+    );
   }
 }
 
@@ -64,6 +154,88 @@
 
   .flex-between {
     @apply flex justify-between items-center;
+  }
+}
+
+/* ======== log in (Clerk): black logos turn white on a dark page ======== */
+.cl-socialButtonsProviderIcon__github,
+.cl-providerIcon__github,
+.cl-providerIcon__apple {
+  filter: var(--black-logos, none);
+}
+
+/* ======== log in: the sign arrives, then its two O's push each other ======== */
+.sign > span {
+  animation: letter-arrives 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--letter) * 0.09s)
+    backwards;
+}
+
+/* One O grows by what the other loses, so the space between them stays the same */
+.sign > span:nth-child(2) .letter-face,
+.sign > span:nth-child(3) .letter-face {
+  transform-origin: left;
+  animation: push-o 9s ease-in-out 1.6s infinite;
+}
+
+.sign > span:nth-child(3) .letter-face {
+  --push: -1;
+  transform-origin: right;
+}
+
+/* A light passes over the letters */
+.sign .letter-face::after {
+  content: '';
+  position: absolute;
+  inset: 0 -30%;
+  background: linear-gradient(105deg, #fff0 35%, #ffffffb3 50%, #fff0 65%);
+  transform: translateX(-100%);
+  animation: light-passes 9s ease-in-out calc(1s + var(--letter) * 0.13s) infinite;
+}
+
+.rise,
+.auth-form .cl-rootBox {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;
+}
+
+.auth-form .cl-rootBox {
+  animation-delay: 0.1s;
+}
+
+@keyframes letter-arrives {
+  from {
+    opacity: 0;
+    translate: 0 45%;
+  }
+}
+
+@keyframes push-o {
+  0%,
+  12%,
+  88%,
+  100% {
+    transform: scaleX(1);
+  }
+  28%,
+  42% {
+    transform: scaleX(calc(1 + var(--push, 1) * 0.17));
+  }
+  58%,
+  72% {
+    transform: scaleX(calc(1 - var(--push, 1) * 0.17));
+  }
+}
+
+@keyframes light-passes {
+  14%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
   }
 }
 
@@ -83,27 +255,27 @@
 
 /* ======== meeting (Stream SDK) ======== */
 .str-video {
-  --str-video__primary-color: #e2b07f;
-  --str-video__brand-color1: #e2b07f;
-  --str-video__background-color0: #2b0710;
-  --str-video__background-color1: #481420;
-  --str-video__background-color2: #5a1a29;
-  --str-video__background-color4: #2b0710;
-  --str-video__background-color5: #5a1a29;
-  --str-video__base-color5: #2b0710;
-  --str-video__base-color6: #5a1a29;
-  --str-video__base-color7: #481420;
-  --str-video__button-default-base: #5a1a29;
-  --str-video__button-default-active: #5a1a29;
-  --str-video__button-default-hover: #74293a;
-  --str-video__button-default-pressed: #481420;
-  --str-video__button-default-disabled: #481420;
-  --str-video__button-primary-base: #5a1a29;
-  --str-video__button-primary-active: #8f5c33;
-  --str-video__button-primary-hover: #74293a;
-  --str-video__button-primary-pressed: #481420;
-  --str-video__button-secondary-base: #5a1a29;
-  --str-video__button-secondary-active: #f0dcd9;
+  --str-video__primary-color: rgb(var(--speaker));
+  --str-video__brand-color1: rgb(var(--speaker));
+  --str-video__background-color0: rgb(var(--night));
+  --str-video__background-color1: rgb(var(--tile-3));
+  --str-video__background-color2: rgb(var(--tile));
+  --str-video__background-color4: rgb(var(--night));
+  --str-video__background-color5: rgb(var(--tile));
+  --str-video__base-color5: rgb(var(--night));
+  --str-video__base-color6: rgb(var(--tile));
+  --str-video__base-color7: rgb(var(--tile-3));
+  --str-video__button-default-base: rgb(var(--tile));
+  --str-video__button-default-active: rgb(var(--tile));
+  --str-video__button-default-hover: rgb(var(--tile-hover));
+  --str-video__button-default-pressed: rgb(var(--tile-3));
+  --str-video__button-default-disabled: rgb(var(--tile-3));
+  --str-video__button-primary-base: rgb(var(--tile));
+  --str-video__button-primary-active: rgb(var(--wood-edge));
+  --str-video__button-primary-hover: rgb(var(--tile-hover));
+  --str-video__button-primary-pressed: rgb(var(--tile-3));
+  --str-video__button-secondary-base: rgb(var(--tile));
+  --str-video__button-secondary-active: rgb(var(--pale));
   --str-video__button-secondary-hover: #fff;
   --str-video__button-tertiary-base: #b3202f;
   --str-video__button-tertiary-hover: #c6283a;
@@ -130,7 +302,7 @@
 }
 
 .str-video__participant-list {
-  background-color: #481420;
+  background-color: rgb(var(--tile-3));
   padding: 16px;
   color: white;
   height: 100%;
@@ -144,17 +316,17 @@
   max-height: 46dvh;
   overflow: hidden;
   border-radius: 16px;
-  background: #2b0710;
+  background: rgb(var(--night));
 }
 
 .str-video .str-video__device-settings {
   font-family: inherit;
 }
 
-/* Initials on a wood tile need dark letters */
+/* The initials of people without a picture */
 .str-video__avatar--initials-fallback,
 .str-video__video-placeholder__initials-fallback {
-  color: #3b0a16;
+  color: rgb(var(--night));
 }
 
 /* Small tiles: the name must not cover the initials */
@@ -166,7 +338,7 @@
 }
 
 .str-video input {
-  accent-color: #e2b07f;
+  accent-color: rgb(var(--accent));
 }
 
 .str-video__menu-toggle-button {
@@ -201,7 +373,7 @@
   .str-video__composite-button__button-group--active-secondary
   .str-video__composite-button__button
   .str-video__icon.str-video__icon {
-  background-color: #4a0e1c;
+  background-color: rgb(var(--on-pale));
 }
 
 @media (max-width: 479px) {
@@ -232,9 +404,10 @@
 
 .react-datepicker {
   font-family: inherit;
-  border: 1px solid #4a0e1c;
+  background: rgb(var(--surface));
+  border: 1px solid rgb(var(--primary));
   border-radius: 0;
-  color: #2b0710;
+  color: rgb(var(--ink));
 }
 
 .react-datepicker__time-container,
@@ -267,7 +440,7 @@
 
   .react-datepicker__time-container {
     border-left: 0;
-    border-top: 1px solid #dbcfd1;
+    border-top: 1px solid rgb(var(--line));
   }
 
   .react-datepicker__time-list.react-datepicker__time-list {
@@ -276,8 +449,8 @@
 }
 
 .react-datepicker__header {
-  background: #f0dcd9;
-  border-color: #dbcfd1;
+  background: rgb(var(--soft));
+  border-color: rgb(var(--line));
   border-radius: 0 !important;
 }
 
@@ -285,7 +458,7 @@
 .react-datepicker-time__header,
 .react-datepicker__day-name,
 .react-datepicker__day {
-  color: #2b0710;
+  color: rgb(var(--ink));
 }
 
 .react-datepicker__day,
@@ -295,23 +468,23 @@
 
 .react-datepicker__day:hover,
 .react-datepicker__time-list-item:hover {
-  background: #f0dcd9 !important;
-  color: #2b0710 !important;
+  background: rgb(var(--soft)) !important;
+  color: rgb(var(--ink)) !important;
 }
 
 .react-datepicker__day--keyboard-selected {
-  background: #f0dcd9;
+  background: rgb(var(--soft));
 }
 
 .react-datepicker__day--selected,
 .react-datepicker__time-list-item--selected {
-  background: #4a0e1c !important;
-  color: #fff !important;
+  background: rgb(var(--primary)) !important;
+  color: rgb(var(--on-primary)) !important;
 }
 
 .react-datepicker__day--disabled,
 .react-datepicker__time-list-item--disabled {
-  color: #a98f93 !important;
+  color: rgb(var(--faint)) !important;
 }
 
 .react-datepicker__triangle {

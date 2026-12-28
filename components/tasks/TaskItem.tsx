@@ -32,8 +32,8 @@ const TaskItem = ({ task, today, onOpen, onStatus, isCard }: TaskItemProps) => {
   return (
     <div
       className={cn(
-        'flex min-w-0 items-start transition-colors hover:bg-blush/60',
-        isCard ? 'border border-line bg-white' : 'border-b border-line',
+        'flex min-w-0 items-start transition-colors hover:bg-soft/60',
+        isCard ? 'border border-line bg-surface' : 'border-b border-line',
       )}
     >
       <label className="flex-center size-12 shrink-0 cursor-pointer">
@@ -42,7 +42,7 @@ const TaskItem = ({ task, today, onOpen, onStatus, isCard }: TaskItemProps) => {
           aria-label={`${title}: done`}
           checked={isDone}
           onChange={() => onStatus(task, isDone ? 'todo' : 'done')}
-          className="size-6 cursor-pointer accent-wine"
+          className="size-6 cursor-pointer accent-primary"
         />
       </label>
       <button
@@ -60,7 +60,7 @@ const TaskItem = ({ task, today, onOpen, onStatus, isCard }: TaskItemProps) => {
         </span>
         <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-muted empty:hidden">
           {!isCard && status === 'doing' && (
-            <span className="bg-wine px-2 text-white">In progress</span>
+            <span className="bg-primary px-2 text-on-primary">In progress</span>
           )}
           {dueDate && (
             <span className={cn('flex items-center gap-1.5', late && 'font-medium text-danger')}>
@@ -70,7 +70,7 @@ const TaskItem = ({ task, today, onOpen, onStatus, isCard }: TaskItemProps) => {
             </span>
           )}
           {task.role !== 'own' && (
-            <span className="flex items-center gap-1.5 font-medium text-wine">
+            <span className="flex items-center gap-1.5 font-medium text-primary">
               <UserRound className={icon} aria-hidden />
               {task.role === 'given'
                 ? `For ${task.assigneeName}`
@@ -129,7 +129,7 @@ const TaskItem = ({ task, today, onOpen, onStatus, isCard }: TaskItemProps) => {
             </span>
           )}
           {label && (
-            <span className="bg-blush px-2 text-wine [overflow-wrap:anywhere]">{label}</span>
+            <span className="bg-soft px-2 text-primary [overflow-wrap:anywhere]">{label}</span>
           )}
         </span>
       </button>

@@ -25,7 +25,7 @@ const NextMeetings = () => {
             <span className="line-clamp-2 font-semibold [overflow-wrap:anywhere]">
               {getMeetingTitle(call)}
             </span>
-            <span className="mt-0.5 block text-blush">
+            <span className="mt-0.5 block text-pale">
               {formatDateTime(call.state.startsAt)}
             </span>
           </span>
@@ -36,7 +36,7 @@ const NextMeetings = () => {
       ))}
 
       {next.length === 0 && (
-        <div className="py-5 text-blush">
+        <div className="py-5 text-pale">
           {isLoading && <p role="status">Loading your meetings...</p>}
           {hasError && (
             <p role="alert">

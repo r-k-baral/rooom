@@ -21,8 +21,6 @@ interface OpenLetter {
     borderRadius: number;
   };
   tiles: Tile[];
-  // Size of the initials
-  size: number;
 }
 
 export interface SignLayout {
@@ -47,7 +45,6 @@ const openLetter = (
   thickness: number,
   borderRadius: number,
   tiles: Tile[],
-  size: number,
 ): OpenLetter => ({
   frame: { ...frame, borderRadius },
   window: {
@@ -58,7 +55,6 @@ const openLetter = (
     borderRadius: Math.max(borderRadius - thickness, 3),
   },
   tiles,
-  size,
 });
 
 // People side by side. The others wait where they will appear.
@@ -68,18 +64,20 @@ const row = (count: number, width: number, height: number, isPhone: boolean) => 
   const columns = isPhone ? 2 : 3;
   const rows = TILES / columns;
 
-  return Array.from({ length: TILES }, (_, i): Tile =>
-    i < count
-      ? { ...box(i * (each + gap), 0, each, height), opacity: 1 }
-      : {
-          ...box(
-            ((i % columns) * width) / columns,
-            (Math.floor(i / columns) * height) / rows,
-            width / columns,
-            height / rows,
-          ),
-          opacity: 0,
-        },
+  return Array.from(
+    { length: TILES },
+    (_, i): Tile =>
+      i < count
+        ? { ...box(i * (each + gap), 0, each, height), opacity: 1 }
+        : {
+            ...box(
+              ((i % columns) * width) / columns,
+              (Math.floor(i / columns) * height) / rows,
+              width / columns,
+              height / rows,
+            ),
+            opacity: 0,
+          },
   );
 };
 
@@ -88,7 +86,8 @@ export const getSignLayouts = (
   height: number,
   captionHeight: number,
 ) => {
-  const isPhone = width < 760 && height >= 500;
+  // Upright tablets have the same shape as phones
+  const isPhone = height >= 500 && (width < 760 || (width < 900 && height > width));
   const margin = Math.max(width * 0.04, 20);
   const inner = width - 2 * margin;
   const room = height - NAV - captionHeight - Math.max(height * 0.05, 22);
@@ -116,32 +115,77 @@ export const getSignLayouts = (
   const secondLeft = isPhone ? margin : oLeft + oWidth + gap;
   const word: SignLayout = {
     R: box(margin, top, h * 0.8, h),
-    first: openLetter(box(oLeft, top, oWidth, h), thickness, round, one, oHole * 0.6),
-    second: openLetter(
-      box(secondLeft, secondLine, oWidth, h),
-      thickness,
-      round,
-      one,
-      oHole * 0.6,
-    ),
+    first: openLetter(box(oLeft, top, oWidth, h), thickness, round, one),
+    second: openLetter(box(secondLeft, secondLine, oWidth, h), thickness, round, one),
     M: box(secondLeft + oWidth + gap, secondLine, h * 1.04, h),
   };
 
+  // On phones the first text is gone by now, so the O's can use its space
   const wide = isPhone ? inner : (inner - gap) / 2;
-  const wideHole = wide - 2 * thickness;
-  const two = row(2, wideHole, hole, isPhone);
-  const size = Math.min(wideHole / 2, hole) * 0.5;
+  const free = height - NAV - Math.max(height * 0.05, 22) - 104;
+  const tall = isPhone ? Math.min(inner * 0.6, free / 2 - gap, h * 1.3) : h;
+  const rim = isPhone ? tall * 0.18 : thickness;
+  const joinedTop = isPhone ? NAV + (free - 2 * tall - gap) / 2 : top;
+  const joinedSecond = isPhone ? joinedTop + tall + gap : top;
+  const wideHole = wide - 2 * rim;
+  const two = row(2, wideHole, tall - 2 * rim, isPhone);
   const joined: SignLayout = {
     R: box(-h * 1.2, top, h * 0.8, h),
-    first: openLetter(box(margin, top, wide, h), thickness, round, two, size),
-    second: openLetter(
-      box(isPhone ? margin : margin + wide + gap, secondLine, wide, h),
-      thickness,
-      round,
+    first: openLetter(
+      box(margin, joinedTop, wide, tall),
+      rim,
+      Math.min(round, tall / 2),
       two,
-      size,
+    ),
+    second: openLetter(
+      box(isPhone ? margin : margin + wide + gap, joinedSecond, wide, tall),
+      rim,
+      Math.min(round, tall / 2),
+      two,
     ),
     M: box(width + h * 0.3, secondLine, h * 1.04, h),
+  };
+
+  // The people push. First the O gives way, then it gets longer.
+  const hide = (tiles: Tile[]) => tiles.map((tile) => ({ ...tile, opacity: 0 }));
+  const thin = h * 0.68;
+  const firstRight = oLeft + oWidth;
+  const between = h * 0.41;
+  const middle = width / 2;
+  const o = (left: number, y: number, w: number, radius: number, isLong = false) =>
+    openLetter(
+      box(left, y, w, h),
+      isLong ? thickness : (thickness * w) / oWidth,
+      radius,
+      hide(
+        row(
+          isLong ? 2 : 1,
+          w - 2 * (isLong ? thickness : (thickness * w) / oWidth),
+          hole,
+          isPhone,
+        ),
+      ),
+    );
+  const squeezed: SignLayout = {
+    R: { ...word.R, left: isPhone ? margin - h * 0.12 : margin - h * 0.13 },
+    M: { ...word.M, left: word.M.left + (isPhone ? h * 0.12 : h * 0.13) },
+    first: isPhone
+      ? o(firstRight - thin, top, thin, thin / 2)
+      : o(oLeft - h * 0.13, top, thin, thin / 2),
+    second: isPhone
+      ? o(margin, secondLine, thin, thin / 2)
+      : o(secondLeft + oWidth - thin + h * 0.13, secondLine, thin, thin / 2),
+  };
+  const long = width - margin - middle - between;
+  const pushed: SignLayout = {
+    R: joined.R,
+    M: joined.M,
+    first: isPhone
+      ? o(width - margin - h * 0.56, top, h * 0.56, h * 0.28)
+      : o(margin, top, long, round, true),
+    second: isPhone
+      ? o(margin * 0.4, secondLine, h * 0.56, h * 0.28)
+      : o(middle + between, secondLine, long, round, true),
   };
 
   // The second O becomes the frame of the meeting
@@ -179,9 +223,22 @@ export const getSignLayouts = (
         ),
         opacity: 1,
       })),
-      isPhone ? 52 : 76,
     ),
   };
 
-  return { word, joined, meeting, document };
+  word.first.tiles = hide(word.first.tiles);
+  word.second.tiles = hide(word.second.tiles);
+
+  return {
+    word,
+    squeezed,
+    pushed,
+    joined,
+    meeting,
+    document,
+    h,
+    top,
+    secondLine,
+    isPhone,
+  };
 };

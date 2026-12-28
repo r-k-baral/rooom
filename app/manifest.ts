@@ -8,8 +8,8 @@ const manifest = (): MetadataRoute.Manifest => ({
   start_url: '/',
   scope: '/',
   display: 'standalone',
-  background_color: '#4A0E1C',
-  theme_color: '#4A0E1C',
+  background_color: '#F3F4F9',
+  theme_color: '#FFFFFF',
   icons: [
     { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },

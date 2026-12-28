@@ -86,9 +86,9 @@ const MeetingRoom = () => {
   };
 
   return (
-    <section className="flex h-dvh w-full flex-col overflow-hidden bg-deep text-white">
+    <section className="flex h-dvh w-full flex-col overflow-hidden bg-night text-white">
       {callingState !== CallingState.JOINED && (
-        <p role="status" className="bg-wood p-2 text-center font-semibold text-deep">
+        <p role="status" className="bg-accent p-2 text-center font-semibold text-on-accent">
           Connection lost. Reconnecting...
         </p>
       )}
@@ -115,20 +115,20 @@ const MeetingRoom = () => {
           </div>
         )}
       </div>
-      <div className="meeting-controls flex w-full shrink-0 flex-wrap items-center justify-center gap-1.5 bg-wine p-2 sm:gap-3 sm:p-3">
+      <div className="meeting-controls flex w-full shrink-0 flex-wrap items-center justify-center gap-1.5 bg-call-bar p-2 sm:gap-3 sm:p-3">
         <CallControls onLeave={() => router.push('/')} />
 
         <DropdownMenu>
           <DropdownMenuTrigger
             aria-label="Change layout"
-            className="flex-center size-11 bg-[#5A1A29] transition-colors hover:bg-[#74293A]"
+            className="flex-center size-11 bg-tile transition-colors hover:bg-tile-hover"
           >
             <LayoutList size={20} className="text-white" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="rounded-none border-wood bg-deep p-1 text-white">
+          <DropdownMenuContent className="rounded-none border-accent bg-night p-1 text-white">
             {LAYOUTS.map(({ value, label }) => (
               <DropdownMenuItem key={value} onClick={() => setLayout(value)}
-                className="min-h-11 cursor-pointer rounded-none px-4 text-base focus:bg-blush focus:text-wine"
+                className="min-h-11 cursor-pointer rounded-none px-4 text-base focus:bg-pale focus:text-on-pale"
               >
                 {label}
               </DropdownMenuItem>
@@ -141,7 +141,7 @@ const MeetingRoom = () => {
           aria-label="Show participants"
           aria-expanded={panel === 'people'}
           onClick={() => togglePanel('people')}
-          className="flex-center size-11 bg-[#5A1A29] transition-colors hover:bg-[#74293A]"
+          className="flex-center size-11 bg-tile transition-colors hover:bg-tile-hover"
         >
           <Users size={20} className="text-white" />
         </button>
@@ -150,7 +150,7 @@ const MeetingRoom = () => {
           aria-label="Meeting notes"
           aria-expanded={panel === 'notes'}
           onClick={() => togglePanel('notes')}
-          className="flex-center size-11 bg-[#5A1A29] transition-colors hover:bg-[#74293A] aria-expanded:bg-blush aria-expanded:text-wine"
+          className="flex-center size-11 bg-tile transition-colors hover:bg-tile-hover aria-expanded:bg-pale aria-expanded:text-on-pale"
         >
           <NotebookPen size={20} />
         </button>

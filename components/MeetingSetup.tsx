@@ -98,14 +98,14 @@ const DeviceSetup = ({ onJoined }: { onJoined: () => void }) => {
         Check your camera
       </h1>
       {/* The frame is the O of the sign, opened up */}
-      <div className="wood setup-preview w-full max-w-[600px] rounded-[28px] p-3 sm:rounded-[36px] sm:p-4">
+      <div className="plate setup-preview w-full max-w-[600px] rounded-[28px] p-3 sm:rounded-[36px] sm:p-4">
         <VideoPreview />
       </div>
       <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
         <label className="flex min-h-11 cursor-pointer items-center gap-3 font-medium">
           <input
             type="checkbox"
-            className="size-5 accent-wood"
+            className="size-5 accent-accent"
             checked={isMicCamOff}
             onChange={(e) => setIsMicCamOff(e.target.checked)}
           />
@@ -116,7 +116,7 @@ const DeviceSetup = ({ onJoined }: { onJoined: () => void }) => {
       {deviceError && (
         <p
           role="alert"
-          className="max-w-[560px] border border-wood p-4 text-center font-medium text-white"
+          className="max-w-[560px] border border-accent p-4 text-center font-medium text-on-wall"
         >
           We can&apos;t use your camera or microphone. Allow them in your browser
           settings and reload the page, or join with both switched off.
@@ -125,7 +125,7 @@ const DeviceSetup = ({ onJoined }: { onJoined: () => void }) => {
       {joinError && (
         <p
           role="alert"
-          className="max-w-[560px] border border-wood p-4 text-center font-medium text-white"
+          className="max-w-[560px] border border-accent p-4 text-center font-medium text-on-wall"
         >
           Could not join the meeting. Check your internet connection and try
           again.

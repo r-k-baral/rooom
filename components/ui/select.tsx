@@ -10,7 +10,7 @@ interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 export const Select = ({ options, className, ...props }: SelectProps) => (
   <select
     className={cn(
-      'h-12 min-w-0 cursor-pointer border border-muted bg-white px-3 text-base text-deep',
+      'h-12 min-w-0 cursor-pointer border border-muted bg-field px-3 text-base text-ink',
       className,
     )}
     {...props}

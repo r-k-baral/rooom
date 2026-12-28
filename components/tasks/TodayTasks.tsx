@@ -45,7 +45,7 @@ const TodayTasks = () => {
         </div>
       ) : (
         <>
-          <p className="border-b-2 border-wine pb-3 text-lg font-semibold">
+          <p className="border-b-2 border-primary pb-3 text-lg font-semibold">
             {open.length === 0
               ? 'All done for today'
               : `${done.length} of ${all.length} done`}

@@ -118,7 +118,7 @@ const NotesWorkspace = () => {
                 aria-current={note.id === openId || undefined}
                 className={cn(
                   'w-full px-3 py-3.5 text-left transition-colors',
-                  note.id === openId ? 'bg-blush' : 'hover:bg-blush/60',
+                  note.id === openId ? 'bg-soft' : 'hover:bg-soft/60',
                 )}
               >
                 <span className="line-clamp-1 text-[17px] font-semibold [overflow-wrap:anywhere]">

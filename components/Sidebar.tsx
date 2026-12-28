@@ -35,7 +35,7 @@ const Sidebar = () => {
   return (
     <aside
       className={cn(
-        'sticky top-[72px] flex h-[calc(100dvh-72px)] shrink-0 flex-col overflow-y-auto overflow-x-hidden bg-wine p-3 transition-[width] duration-200 motion-reduce:transition-none max-sm:hidden',
+        'sticky top-[72px] flex h-[calc(100dvh-72px)] shrink-0 flex-col overflow-y-auto overflow-x-hidden border-r border-bar-line bg-bar-side p-3 transition-[width] duration-200 motion-reduce:transition-none max-sm:hidden',
         isClosed ? 'lg:w-[78px]' : 'lg:w-[248px]',
       )}
     >
@@ -46,7 +46,7 @@ const Sidebar = () => {
         aria-label={label}
         aria-expanded={!isClosed}
         title={isClosed ? label : undefined}
-        className="mt-auto flex min-h-[52px] shrink-0 items-center gap-4 whitespace-nowrap px-4 text-[17px] font-medium text-blush transition-colors hover:bg-white/10 max-lg:hidden"
+        className="mt-auto flex min-h-[52px] shrink-0 items-center gap-4 whitespace-nowrap px-4 text-[17px] font-medium text-on-bar transition-colors hover:bg-on-bar/10 max-lg:hidden"
       >
         <Icon className="size-[22px] shrink-0" strokeWidth={1.8} aria-hidden />
         {!isClosed && label}

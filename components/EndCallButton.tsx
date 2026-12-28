@@ -47,7 +47,7 @@ const EndCallButton = () => {
       onClick={endCall}
       disabled={isEnding}
       size="sm"
-      className="border border-wood bg-transparent hover:bg-danger max-[479px]:px-2 lg:ml-6"
+      className="border border-pale bg-transparent text-white hover:bg-alert max-[479px]:px-2 lg:ml-6"
     >
       {isEnding ? (
         'Ending...'

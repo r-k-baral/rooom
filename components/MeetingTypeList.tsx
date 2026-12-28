@@ -182,7 +182,7 @@ const MeetingTypeList = ({ onScheduled }: { onScheduled?: () => void }) => {
             timeCaption="Time"
             onCalendarOpen={showCalendar}
             dateFormat="MMMM d, yyyy h:mm aa"
-            className="h-12 w-full border border-muted bg-white px-3 text-base text-deep"
+            className="h-12 w-full border border-muted bg-surface px-3 text-base text-ink"
             wrapperClassName="w-full"
           />
         </div>

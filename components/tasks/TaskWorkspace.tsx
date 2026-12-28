@@ -121,7 +121,7 @@ const TaskWorkspace = () => {
       </form>
 
       <div className="mb-8 flex flex-wrap items-center gap-3 border-y border-line py-3">
-        <div role="group" aria-label="View" className="flex border border-wine">
+        <div role="group" aria-label="View" className="flex border border-primary">
           {VIEWS.map(({ value, label, icon: Icon }) => (
             <button
               key={value}
@@ -130,7 +130,7 @@ const TaskWorkspace = () => {
               onClick={() => changeView(value)}
               className={cn(
                 'flex h-[46px] items-center gap-2 px-4 font-semibold transition-colors',
-                view === value ? 'bg-wine text-white' : 'text-wine hover:bg-blush',
+                view === value ? 'bg-primary text-on-primary' : 'text-primary hover:bg-soft',
               )}
             >
               <Icon className="size-[18px]" aria-hidden />
@@ -203,7 +203,7 @@ const TaskWorkspace = () => {
         <div className="flex flex-col gap-10">
           {groupByDay(shown, today).map((group) => (
             <section key={group.title}>
-              <h2 className="mb-2 flex items-baseline gap-3 border-b-2 border-wine pb-2">
+              <h2 className="mb-2 flex items-baseline gap-3 border-b-2 border-primary pb-2">
                 <span
                   className={cn('display text-2xl', group.title === 'Late' && 'text-danger')}
                 >
@@ -218,7 +218,7 @@ const TaskWorkspace = () => {
           ))}
           {done.length > 0 && (
             <details open={isFiltered || undefined}>
-              <summary className="min-h-11 cursor-pointer border-b-2 border-wine pb-2">
+              <summary className="min-h-11 cursor-pointer border-b-2 border-primary pb-2">
                 <span className="display ml-1 text-2xl">Done</span>
                 <span className="ml-3 text-muted">{done.length}</span>
               </summary>

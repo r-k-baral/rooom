@@ -16,7 +16,7 @@ const MobileNav = () => {
         <button
           type="button"
           aria-label="Open menu"
-          className="flex-center -mr-2 size-11 text-white sm:hidden"
+          className="flex-center -mr-2 size-11 sm:hidden"
         >
           <Menu className="size-7" aria-hidden />
         </button>
@@ -24,7 +24,7 @@ const MobileNav = () => {
       <SheetContent
         side="left"
         aria-describedby={undefined}
-        className="wall overflow-y-auto px-3"
+        className="overflow-y-auto border-bar-line bg-bar-side px-3 text-on-bar"
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
         <RoomSign className="mb-10 ml-4 w-[120px]" />

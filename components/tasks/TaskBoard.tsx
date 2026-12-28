@@ -38,8 +38,8 @@ const TaskBoard = ({ tasks, onStatus, ...itemProps }: TaskBoardProps) => {
             onDragLeave={() => setTarget(undefined)}
             onDrop={(event) => onDrop(event, value)}
             className={cn(
-              'min-w-0 border-t-4 border-wine bg-blush/40 p-3 lg:min-h-[420px]',
-              target === value && 'bg-blush',
+              'min-w-0 border-t-4 border-primary bg-soft/40 p-3 lg:min-h-[420px]',
+              target === value && 'bg-soft',
             )}
           >
             <h2 className="flex-between mb-3 px-1 text-lg font-semibold">

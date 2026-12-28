@@ -9,6 +9,7 @@ import "./globals.css";
 import PwaSetup from "@/components/PwaSetup";
 import { Toaster } from "@/components/ui/toaster";
 import { clerkText } from "@/constants/clerk";
+import { DEFAULT_THEME, THEME_SCRIPT } from "@/constants/themes";
 
 const commissioner = Commissioner({
   subsets: ["latin"],
@@ -22,13 +23,22 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Room" },
 };
 
-export const viewport: Viewport = { themeColor: "#4A0E1C" };
+export const viewport: Viewport = { themeColor: "#FFFFFF" };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={commissioner.variable}>
+    <html
+      lang="en"
+      data-theme={DEFAULT_THEME}
+      className={commissioner.variable}
+      // The script changes data-theme before React starts
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <ClerkProvider
         afterSignOutUrl="/sign-in"
         localization={clerkText}
@@ -38,19 +48,22 @@ export default function RootLayout({
             logoPlacement: "none",
           },
           variables: {
-            colorText: "#2B0710",
-            colorTextSecondary: "#7A4650",
-            colorPrimary: "#4A0E1C",
-            colorDanger: "#B3202F",
-            colorBackground: "#ffffff",
-            colorInputBackground: "#ffffff",
-            colorInputText: "#2B0710",
+            // Clerk makes lighter and darker shades of these by itself
+            colorText: "rgb(var(--ink))",
+            colorTextSecondary: "rgb(var(--muted))",
+            colorPrimary: "rgb(var(--primary))",
+            colorTextOnPrimaryBackground: "rgb(var(--on-primary))",
+            colorNeutral: "rgb(var(--ink))",
+            colorDanger: "rgb(var(--danger))",
+            colorBackground: "rgb(var(--surface))",
+            colorInputBackground: "rgb(var(--field))",
+            colorInputText: "rgb(var(--ink))",
             borderRadius: "0px",
             fontFamily: "var(--font-commissioner), Arial, sans-serif",
           },
         }}
       >
-        <body className="bg-white font-sans text-deep">
+        <body className="bg-surface font-sans text-ink">
           <PwaSetup />
           <Toaster />
           {children}

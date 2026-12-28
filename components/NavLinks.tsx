@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import InstallButton from './InstallButton';
 import { sidebarLinks } from '@/constants';
 import { cn } from '@/lib/utils';
 
@@ -16,7 +15,7 @@ interface NavLinksProps {
 const NavLinks = ({ labels = 'always', onNavigate }: NavLinksProps) => {
   const pathname = usePathname();
   const row =
-    'flex min-h-[52px] items-center gap-4 whitespace-nowrap px-4 text-[17px] font-medium text-blush transition-colors';
+    'flex min-h-[52px] items-center gap-4 whitespace-nowrap px-4 text-[17px] font-medium text-on-bar transition-colors';
   const labelClassName = cn(
     labels === 'desktop' && 'max-lg:sr-only',
     labels === 'hidden' && 'sr-only',
@@ -36,7 +35,7 @@ const NavLinks = ({ labels = 'always', onNavigate }: NavLinksProps) => {
             aria-current={isActive ? 'page' : undefined}
             className={cn(
               row,
-              isActive ? 'bg-blush text-wine' : 'hover:bg-white/10',
+              isActive ? 'bg-bar-active text-on-bar-active' : 'hover:bg-on-bar/10',
             )}
           >
             <Icon className="size-[22px] shrink-0" strokeWidth={1.8} aria-hidden />
@@ -44,10 +43,6 @@ const NavLinks = ({ labels = 'always', onNavigate }: NavLinksProps) => {
           </Link>
         );
       })}
-      <InstallButton
-        className={cn(row, 'hover:bg-white/10')}
-        labelClassName={labelClassName}
-      />
     </nav>
   );
 };
