@@ -51,7 +51,7 @@ const PersonalRoom = () => {
     <>
       <PageTitle>Personal room</PageTitle>
       <div className="grid gap-10 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] xl:items-center xl:gap-14">
-        <div className="wood flex min-h-[230px] min-w-0 flex-col justify-between gap-10 p-6 sm:min-h-[340px] sm:p-9">
+        <div className="plate flex min-h-[230px] min-w-0 flex-col justify-between gap-10 p-6 sm:min-h-[340px] sm:p-9">
           <p className="text-lg font-semibold">Personal room</p>
           <h2 className="display engraved line-clamp-3 text-[40px] [overflow-wrap:anywhere] sm:text-[68px]">
             {getDisplayName(user)}

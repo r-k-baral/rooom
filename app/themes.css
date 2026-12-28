@@ -1,0 +1,702 @@
+/* Every colour of the app, once for each theme. The first theme is set in constants/themes.ts.
+   Colours are "red green blue", so that Tailwind can make them see-through. */
+
+/* Not every theme has these, and a theme must not take them from another one */
+[data-theme] {
+  color-scheme: light;
+  --fit: initial;
+  --fit-position: initial;
+  --letter-turn: initial;
+  --shine: initial;
+  --logo: initial;
+  --logo-on-wall: initial;
+  --logo-filter: initial;
+  --logo-line: initial;
+  --material-base: initial;
+  --plate-base: initial;
+  --plate-material: initial;
+  --plate-shadow: initial;
+  --o-shadow: initial;
+  --window-shadow: initial;
+  --window-inner: initial;
+  --sign-filter: initial;
+  --engraving: initial;
+  --people: initial;
+  --black-logos: initial;
+}
+
+/* Night glass */
+[data-theme='glass'] {
+  --surface: 9 18 22;
+  --field: 13 27 33;
+  --ink: 230 247 251;
+  --muted: 157 185 195;
+  --faint: 95 120 130;
+  --line: 42 66 75;
+  --primary: 143 228 247;
+  --primary-hover: 190 240 252;
+  --on-primary: 6 34 43;
+  --soft: 20 52 62;
+  --soft-hover: 28 69 82;
+  --accent: 159 221 238;
+  --on-accent: 5 11 15;
+  --danger: 255 141 141;
+  --wall-1: 31 68 82;
+  --wall-2: 16 37 46;
+  --wall-3: 10 22 28;
+  --wall-4: 6 13 17;
+  --on-wall: 211 238 245;
+  --cta: 211 238 245;
+  --on-cta: 12 83 104;
+  --bar: 13 27 33;
+  --bar-side: 13 27 33;
+  --on-bar: 207 230 236;
+  --bar-active: 20 52 62;
+  --on-bar-active: 143 228 247;
+  --bar-line: 35 55 63;
+  --panel: 12 83 104;
+  --pale: 211 238 245;
+  --on-pale: 12 83 104;
+  --night: 5 11 15;
+  --call-bar: 9 21 27;
+  --tile: 16 37 46;
+  --tile-2: 38 57 65;
+  --tile-3: 13 30 37;
+  --tile-hover: 49 68 75;
+  --speaker: 159 221 238;
+  --wood: 159 221 238;
+  --wood-light: 217 248 255;
+  --wood-edge: 43 102 120;
+  --on-wood: 233 251 255;
+  --cut-light: 217 248 255;
+  --cut-dark: 5 11 15;
+  --shadow: 3 7 9;
+  --focus: 143 228 247;
+  --material: linear-gradient(
+    #e4fbffa8 0%,
+    #9bddf04d 30%,
+    #6fc3db3d 62%,
+    #d2f6ff8c 100%
+  );
+  --fit: 100% 100%;
+  --fit-position: 0 0;
+  --letter-turn: none;
+  --shine: 1;
+  --logo: linear-gradient(#bff3ff 0 0);
+  --logo-on-wall: linear-gradient(rgb(var(--on-wall)) 0 0);
+  --logo-filter: none;
+  --logo-line: none;
+  color-scheme: dark;
+  --material-base: transparent;
+  --plate-base: #10252e;
+  --plate-shadow: inset 0 0 0 1.5px #d9f8ff, inset 0 0 40px #9fe6fa80;
+  --o-shadow: inset 0 0 0 1.5px #d9f8ffd9, inset 0 0 26px #9fe6fa66, 0 0 34px #57c6e24d;
+  --window-shadow: 0 0 0 1.5px #d9f8ffd9, 0 0 22px #9fe6fa66;
+  --window-inner: inset 0 0 24px #0009;
+  --sign-filter: drop-shadow(0 0 14px #57c6e280);
+  --engraving: 0 0 22px #9fe6fa99;
+  --people: brightness(1.3);
+  --black-logos: invert(1);
+}
+
+/* Titanium and orange */
+[data-theme='titanium'] {
+  --surface: 255 255 255;
+  --field: 255 255 255;
+  --ink: 18 21 24;
+  --muted: 84 92 100;
+  --faint: 152 157 162;
+  --line: 205 210 215;
+  --primary: 185 57 0;
+  --primary-hover: 195 85 36;
+  --on-primary: 255 255 255;
+  --soft: 231 234 237;
+  --soft-hover: 225 213 209;
+  --accent: 255 122 51;
+  --on-accent: 18 21 24;
+  --danger: 179 32 47;
+  --wall-1: 255 255 255;
+  --wall-2: 239 241 243;
+  --wall-3: 217 221 225;
+  --wall-4: 203 208 213;
+  --on-wall: 20 23 26;
+  --cta: 185 57 0;
+  --on-cta: 255 255 255;
+  --bar: 255 255 255;
+  --bar-side: 239 241 243;
+  --on-bar: 18 21 24;
+  --bar-active: 185 57 0;
+  --on-bar-active: 255 255 255;
+  --bar-line: 205 210 215;
+  --panel: 43 49 54;
+  --pale: 231 234 237;
+  --on-pale: 185 57 0;
+  --night: 18 21 24;
+  --call-bar: 28 32 36;
+  --tile: 43 49 54;
+  --tile-2: 62 68 72;
+  --tile-3: 34 39 43;
+  --tile-hover: 73 78 82;
+  --speaker: 255 122 51;
+  --wood: 174 181 188;
+  --wood-light: 255 255 255;
+  --wood-edge: 107 115 123;
+  --on-wood: 18 21 24;
+  --cut-light: 255 255 255;
+  --cut-dark: 18 21 24;
+  --shadow: 48 55 62;
+  --focus: 31 122 224;
+  --material: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 100' preserveAspectRatio='none'><path d='M0 0h4v1h-4z' fill='%23fff' opacity='0.016'/><path d='M0 1h4v1h-4z' fill='%23000' opacity='0.032'/><path d='M0 2h4v1h-4z' fill='%23fff' opacity='0.007'/><path d='M0 3h4v1h-4z' fill='%23fff' opacity='0.078'/><path d='M0 4h4v1h-4z' fill='%23fff' opacity='0.028'/><path d='M0 5h4v1h-4z' fill='%23fff' opacity='0.005'/><path d='M0 6h4v1h-4z' fill='%23fff' opacity='0.059'/><path d='M0 7h4v1h-4z' fill='%23fff' opacity='0.066'/><path d='M0 8h4v1h-4z' fill='%23000' opacity='0.068'/><path d='M0 9h4v1h-4z' fill='%23fff' opacity='0.080'/><path d='M0 10h4v1h-4z' fill='%23000' opacity='0.046'/><path d='M0 11h4v1h-4z' fill='%23000' opacity='0.049'/><path d='M0 12h4v1h-4z' fill='%23fff' opacity='0.079'/><path d='M0 13h4v1h-4z' fill='%23000' opacity='0.071'/><path d='M0 14h4v1h-4z' fill='%23000' opacity='0.019'/><path d='M0 15h4v1h-4z' fill='%23000' opacity='0.075'/><path d='M0 16h4v1h-4z' fill='%23000' opacity='0.068'/><path d='M0 17h4v1h-4z' fill='%23fff' opacity='0.028'/><path d='M0 18h4v1h-4z' fill='%23fff' opacity='0.068'/><path d='M0 19h4v1h-4z' fill='%23fff' opacity='0.050'/><path d='M0 20h4v1h-4z' fill='%23fff' opacity='0.039'/><path d='M0 21h4v1h-4z' fill='%23000' opacity='0.070'/><path d='M0 22h4v1h-4z' fill='%23fff' opacity='0.019'/><path d='M0 23h4v1h-4z' fill='%23000' opacity='0.001'/><path d='M0 24h4v1h-4z' fill='%23000' opacity='0.047'/><path d='M0 25h4v1h-4z' fill='%23fff' opacity='0.063'/><path d='M0 26h4v1h-4z' fill='%23000' opacity='0.069'/><path d='M0 27h4v1h-4z' fill='%23fff' opacity='0.048'/><path d='M0 28h4v1h-4z' fill='%23000' opacity='0.057'/><path d='M0 29h4v1h-4z' fill='%23000' opacity='0.076'/><path d='M0 30h4v1h-4z' fill='%23fff' opacity='0.035'/><path d='M0 31h4v1h-4z' fill='%23fff' opacity='0.038'/><path d='M0 32h4v1h-4z' fill='%23fff' opacity='0.058'/><path d='M0 33h4v1h-4z' fill='%23fff' opacity='0.051'/><path d='M0 34h4v1h-4z' fill='%23fff' opacity='0.054'/><path d='M0 35h4v1h-4z' fill='%23fff' opacity='0.039'/><path d='M0 36h4v1h-4z' fill='%23000' opacity='0.074'/><path d='M0 37h4v1h-4z' fill='%23000' opacity='0.026'/><path d='M0 38h4v1h-4z' fill='%23000' opacity='0.056'/><path d='M0 39h4v1h-4z' fill='%23fff' opacity='0.025'/><path d='M0 40h4v1h-4z' fill='%23000' opacity='0.019'/><path d='M0 41h4v1h-4z' fill='%23000' opacity='0.032'/><path d='M0 42h4v1h-4z' fill='%23fff' opacity='0.046'/><path d='M0 43h4v1h-4z' fill='%23000' opacity='0.030'/><path d='M0 44h4v1h-4z' fill='%23fff' opacity='0.060'/><path d='M0 45h4v1h-4z' fill='%23fff' opacity='0.009'/><path d='M0 46h4v1h-4z' fill='%23000' opacity='0.048'/><path d='M0 47h4v1h-4z' fill='%23000' opacity='0.006'/><path d='M0 48h4v1h-4z' fill='%23fff' opacity='0.012'/><path d='M0 49h4v1h-4z' fill='%23000' opacity='0.014'/><path d='M0 50h4v1h-4z' fill='%23000' opacity='0.032'/><path d='M0 51h4v1h-4z' fill='%23fff' opacity='0.054'/><path d='M0 52h4v1h-4z' fill='%23fff' opacity='0.016'/><path d='M0 53h4v1h-4z' fill='%23000' opacity='0.023'/><path d='M0 54h4v1h-4z' fill='%23fff' opacity='0.035'/><path d='M0 55h4v1h-4z' fill='%23fff' opacity='0.014'/><path d='M0 56h4v1h-4z' fill='%23000' opacity='0.016'/><path d='M0 57h4v1h-4z' fill='%23fff' opacity='0.012'/><path d='M0 58h4v1h-4z' fill='%23000' opacity='0.042'/><path d='M0 59h4v1h-4z' fill='%23000' opacity='0.066'/><path d='M0 60h4v1h-4z' fill='%23fff' opacity='0.015'/><path d='M0 61h4v1h-4z' fill='%23fff' opacity='0.004'/><path d='M0 62h4v1h-4z' fill='%23000' opacity='0.007'/><path d='M0 63h4v1h-4z' fill='%23000' opacity='0.033'/><path d='M0 64h4v1h-4z' fill='%23000' opacity='0.008'/><path d='M0 65h4v1h-4z' fill='%23000' opacity='0.067'/><path d='M0 66h4v1h-4z' fill='%23fff' opacity='0.043'/><path d='M0 67h4v1h-4z' fill='%23000' opacity='0.048'/><path d='M0 68h4v1h-4z' fill='%23000' opacity='0.061'/><path d='M0 69h4v1h-4z' fill='%23fff' opacity='0.056'/><path d='M0 70h4v1h-4z' fill='%23fff' opacity='0.017'/><path d='M0 71h4v1h-4z' fill='%23fff' opacity='0.019'/><path d='M0 72h4v1h-4z' fill='%23fff' opacity='0.069'/><path d='M0 73h4v1h-4z' fill='%23000' opacity='0.040'/><path d='M0 74h4v1h-4z' fill='%23000' opacity='0.003'/><path d='M0 75h4v1h-4z' fill='%23000' opacity='0.017'/><path d='M0 76h4v1h-4z' fill='%23fff' opacity='0.021'/><path d='M0 77h4v1h-4z' fill='%23fff' opacity='0.029'/><path d='M0 78h4v1h-4z' fill='%23000' opacity='0.043'/><path d='M0 79h4v1h-4z' fill='%23000' opacity='0.049'/><path d='M0 80h4v1h-4z' fill='%23fff' opacity='0.019'/><path d='M0 81h4v1h-4z' fill='%23000' opacity='0.080'/><path d='M0 82h4v1h-4z' fill='%23000' opacity='0.035'/><path d='M0 83h4v1h-4z' fill='%23fff' opacity='0.044'/><path d='M0 84h4v1h-4z' fill='%23fff' opacity='0.043'/><path d='M0 85h4v1h-4z' fill='%23000' opacity='0.011'/><path d='M0 86h4v1h-4z' fill='%23000' opacity='0.021'/><path d='M0 87h4v1h-4z' fill='%23fff' opacity='0.001'/><path d='M0 88h4v1h-4z' fill='%23000' opacity='0.039'/><path d='M0 89h4v1h-4z' fill='%23000' opacity='0.033'/><path d='M0 90h4v1h-4z' fill='%23fff' opacity='0.055'/><path d='M0 91h4v1h-4z' fill='%23000' opacity='0.035'/><path d='M0 92h4v1h-4z' fill='%23fff' opacity='0.015'/><path d='M0 93h4v1h-4z' fill='%23000' opacity='0.071'/><path d='M0 94h4v1h-4z' fill='%23fff' opacity='0.060'/><path d='M0 95h4v1h-4z' fill='%23fff' opacity='0.030'/><path d='M0 96h4v1h-4z' fill='%23000' opacity='0.008'/><path d='M0 97h4v1h-4z' fill='%23000' opacity='0.052'/><path d='M0 98h4v1h-4z' fill='%23fff' opacity='0.052'/><path d='M0 99h4v1h-4z' fill='%23000' opacity='0.034'/></svg>"),
+    linear-gradient(#e3e7eb 0%, #b9c0c7 22%, #d8dde1 48%, #a3abb3 62%, #c6ccd2 100%);
+  --fit: 100% 100%;
+  --fit-position: 0 0;
+  --letter-turn: none;
+  --shine: 1;
+  --logo: linear-gradient(#121518 0 0);
+  --logo-on-wall: linear-gradient(rgb(var(--on-wall)) 0 0);
+  --logo-filter: none;
+  --logo-line: none;
+}
+
+/* Chrome and electric blue */
+[data-theme='chrome'] {
+  --surface: 255 255 255;
+  --field: 255 255 255;
+  --ink: 8 15 58;
+  --muted: 76 86 134;
+  --faint: 148 154 182;
+  --line: 204 211 240;
+  --primary: 26 54 214;
+  --primary-hover: 58 82 220;
+  --on-primary: 255 255 255;
+  --soft: 227 232 255;
+  --soft-hover: 203 211 250;
+  --accent: 127 149 206;
+  --on-accent: 8 15 58;
+  --danger: 179 32 47;
+  --wall-1: 48 78 242;
+  --wall-2: 35 66 238;
+  --wall-3: 20 43 192;
+  --wall-4: 13 30 147;
+  --on-wall: 227 232 255;
+  --cta: 227 232 255;
+  --on-cta: 26 54 214;
+  --bar: 26 54 214;
+  --bar-side: 26 54 214;
+  --on-bar: 227 232 255;
+  --bar-active: 227 232 255;
+  --on-bar-active: 26 54 214;
+  --bar-line: 26 54 214;
+  --panel: 26 54 214;
+  --pale: 227 232 255;
+  --on-pale: 26 54 214;
+  --night: 8 15 58;
+  --call-bar: 15 27 95;
+  --tile: 26 44 150;
+  --tile-2: 47 63 159;
+  --tile-3: 21 35 120;
+  --tile-hover: 58 74 165;
+  --speaker: 201 211 230;
+  --wood: 201 211 230;
+  --wood-light: 255 255 255;
+  --wood-edge: 90 106 148;
+  --on-wood: 8 15 58;
+  --cut-light: 255 255 255;
+  --cut-dark: 8 15 58;
+  --shadow: 5 9 35;
+  --focus: 31 122 224;
+  --material: linear-gradient(
+    #ffffff 0%,
+    #c5d3f2 20%,
+    #7f95ce 40%,
+    #33447f 49.5%,
+    #f5f8ff 50.5%,
+    #dce4f6 66%,
+    #8fa2d2 86%,
+    #e9eefb 100%
+  );
+  --fit: 100% 100%;
+  --fit-position: 0 0;
+  --letter-turn: none;
+  --shine: 1;
+  --logo: linear-gradient(#ffffff 0 0);
+  --logo-on-wall: linear-gradient(rgb(var(--on-wall)) 0 0);
+  --logo-filter: none;
+  --logo-line: none;
+  /* Without the dark line, so that text on it is readable */
+  --plate-material: linear-gradient(#ffffff 0%, #c5d3f2 46%, #f5f8ff 54%, #b9c6e6 100%);
+}
+
+/* Pearl and ink */
+[data-theme='pearl'] {
+  --surface: 255 255 255;
+  --field: 255 255 255;
+  --ink: 13 17 38;
+  --muted: 80 87 122;
+  --faint: 150 154 175;
+  --line: 205 210 228;
+  --primary: 35 43 87;
+  --primary-hover: 66 73 111;
+  --on-primary: 255 255 255;
+  --soft: 230 234 248;
+  --soft-hover: 207 211 229;
+  --accent: 159 240 220;
+  --on-accent: 13 17 38;
+  --danger: 179 32 47;
+  --wall-1: 255 255 255;
+  --wall-2: 243 244 249;
+  --wall-3: 226 229 239;
+  --wall-4: 213 217 231;
+  --on-wall: 18 23 46;
+  --cta: 35 43 87;
+  --on-cta: 255 255 255;
+  --bar: 255 255 255;
+  --bar-side: 239 241 250;
+  --on-bar: 13 17 38;
+  --bar-active: 35 43 87;
+  --on-bar-active: 255 255 255;
+  --bar-line: 205 210 228;
+  --panel: 35 43 87;
+  --pale: 230 234 248;
+  --on-pale: 35 43 87;
+  --night: 13 17 38;
+  --call-bar: 18 23 49;
+  --tile: 25 31 65;
+  --tile-2: 46 51 82;
+  --tile-3: 20 25 52;
+  --tile-hover: 57 62 92;
+  --speaker: 159 240 220;
+  --wood: 213 207 240;
+  --wood-light: 255 255 255;
+  --wood-edge: 143 147 189;
+  --on-wood: 13 17 38;
+  --cut-light: 255 255 255;
+  --cut-dark: 13 17 38;
+  --shadow: 45 53 70;
+  --focus: 31 122 224;
+  --material: linear-gradient(
+    135deg,
+    #ffe3ee 0%,
+    #dcd3ff 20%,
+    #bfe0ff 40%,
+    #c6f7e8 58%,
+    #fff3cf 76%,
+    #ffd0df 100%
+  );
+  --fit: 100% 100%;
+  --fit-position: 0 0;
+  --letter-turn: none;
+  --shine: 1;
+  --logo: linear-gradient(#232b57 0 0);
+  --logo-on-wall: linear-gradient(rgb(var(--on-wall)) 0 0);
+  --logo-filter: none;
+  --logo-line: none;
+}
+
+/* Signal orange and ceramic */
+[data-theme='ceramic'] {
+  --surface: 255 255 255;
+  --field: 255 255 255;
+  --ink: 18 11 8;
+  --muted: 98 86 80;
+  --faint: 161 154 150;
+  --line: 217 208 203;
+  --primary: 36 26 22;
+  --primary-hover: 67 58 55;
+  --on-primary: 255 255 255;
+  --soft: 243 237 234;
+  --soft-hover: 218 212 209;
+  --accent: 255 138 76;
+  --on-accent: 18 11 8;
+  --danger: 179 32 47;
+  --wall-1: 255 138 76;
+  --wall-2: 255 110 42;
+  --wall-3: 245 90 18;
+  --wall-4: 233 78 8;
+  --on-wall: 26 10 3;
+  --cta: 36 26 22;
+  --on-cta: 255 255 255;
+  --bar: 255 255 255;
+  --bar-side: 247 243 241;
+  --on-bar: 18 11 8;
+  --bar-active: 36 26 22;
+  --on-bar-active: 255 255 255;
+  --bar-line: 217 208 203;
+  --panel: 36 26 22;
+  --pale: 243 237 234;
+  --on-pale: 36 26 22;
+  --night: 18 11 8;
+  --call-bar: 22 14 11;
+  --tile: 28 19 16;
+  --tile-2: 48 40 38;
+  --tile-3: 22 15 13;
+  --tile-hover: 60 52 49;
+  --speaker: 255 138 76;
+  --wood: 244 244 242;
+  --wood-light: 255 255 255;
+  --wood-edge: 169 165 160;
+  --on-wood: 18 11 8;
+  --cut-light: 255 255 255;
+  --cut-dark: 18 11 8;
+  --shadow: 48 49 53;
+  --focus: 31 122 224;
+  --material: linear-gradient(#ffffff 0%, #f5f5f3 55%, #dedcd8 100%);
+  --fit: 100% 100%;
+  --fit-position: 0 0;
+  --letter-turn: none;
+  --shine: 1;
+  --logo: linear-gradient(#e94e08 0 0);
+  --logo-on-wall: linear-gradient(rgb(var(--on-wall)) 0 0);
+  --logo-filter: none;
+  --logo-line: none;
+}
+
+/* Forest and oak */
+[data-theme='forest'] {
+  --surface: 255 255 255;
+  --field: 255 255 255;
+  --ink: 10 29 21;
+  --muted: 76 99 86;
+  --faint: 148 161 154;
+  --line: 202 215 206;
+  --primary: 23 64 47;
+  --primary-hover: 55 91 76;
+  --on-primary: 255 255 255;
+  --soft: 220 232 223;
+  --soft-hover: 196 212 202;
+  --accent: 221 190 140;
+  --on-accent: 10 29 21;
+  --danger: 179 32 47;
+  --wall-1: 43 101 73;
+  --wall-2: 29 74 53;
+  --wall-3: 18 51 37;
+  --wall-4: 13 39 28;
+  --on-wall: 220 232 223;
+  --cta: 220 232 223;
+  --on-cta: 23 64 47;
+  --bar: 23 64 47;
+  --bar-side: 23 64 47;
+  --on-bar: 220 232 223;
+  --bar-active: 220 232 223;
+  --on-bar-active: 23 64 47;
+  --bar-line: 23 64 47;
+  --panel: 23 64 47;
+  --pale: 220 232 223;
+  --on-pale: 23 64 47;
+  --night: 10 29 21;
+  --call-bar: 18 47 34;
+  --tile: 29 74 53;
+  --tile-2: 49 90 71;
+  --tile-3: 23 59 42;
+  --tile-hover: 61 99 81;
+  --speaker: 221 190 140;
+  --wood: 221 190 140;
+  --wood-light: 251 233 198;
+  --wood-edge: 138 106 60;
+  --on-wood: 10 29 21;
+  --cut-light: 251 233 198;
+  --cut-dark: 10 29 21;
+  --shadow: 6 17 13;
+  --focus: 138 106 60;
+  --material: url('/images/wood-forest.jpg');
+}
+
+/* Midnight blue and maple */
+[data-theme='midnight'] {
+  --surface: 255 255 255;
+  --field: 255 255 255;
+  --ink: 9 20 40;
+  --muted: 75 92 120;
+  --faint: 147 157 174;
+  --line: 202 212 226;
+  --primary: 23 48 90;
+  --primary-hover: 55 77 113;
+  --on-primary: 255 255 255;
+  --soft: 219 228 241;
+  --soft-hover: 195 206 223;
+  --accent: 235 207 163;
+  --on-accent: 9 20 40;
+  --danger: 179 32 47;
+  --wall-1: 44 82 144;
+  --wall-2: 28 58 107;
+  --wall-3: 18 38 74;
+  --wall-4: 12 26 53;
+  --on-wall: 219 228 241;
+  --cta: 219 228 241;
+  --on-cta: 23 48 90;
+  --bar: 23 48 90;
+  --bar-side: 23 48 90;
+  --on-bar: 219 228 241;
+  --bar-active: 219 228 241;
+  --on-bar-active: 23 48 90;
+  --bar-line: 23 48 90;
+  --panel: 23 48 90;
+  --pale: 219 228 241;
+  --on-pale: 23 48 90;
+  --night: 9 20 40;
+  --call-bar: 17 35 67;
+  --tile: 28 58 107;
+  --tile-2: 48 76 120;
+  --tile-3: 22 46 86;
+  --tile-hover: 60 86 128;
+  --speaker: 235 207 163;
+  --wood: 235 207 163;
+  --wood-light: 255 240 211;
+  --wood-edge: 151 119 72;
+  --on-wood: 9 20 40;
+  --cut-light: 255 240 211;
+  --cut-dark: 9 20 40;
+  --shadow: 5 12 24;
+  --focus: 151 119 72;
+  --material: url('/images/wood-midnight.jpg');
+}
+
+/* Graphite and yellow */
+[data-theme='graphite'] {
+  --surface: 255 255 255;
+  --field: 255 255 255;
+  --ink: 15 17 19;
+  --muted: 89 96 103;
+  --faint: 155 160 164;
+  --line: 210 214 217;
+  --primary: 38 42 46;
+  --primary-hover: 68 72 75;
+  --on-primary: 255 255 255;
+  --soft: 229 232 234;
+  --soft-hover: 206 209 211;
+  --accent: 243 186 30;
+  --on-accent: 15 17 19;
+  --danger: 179 32 47;
+  --wall-1: 76 82 88;
+  --wall-2: 54 59 64;
+  --wall-3: 34 38 42;
+  --wall-4: 25 28 31;
+  --on-wall: 229 232 234;
+  --cta: 229 232 234;
+  --on-cta: 38 42 46;
+  --bar: 38 42 46;
+  --bar-side: 38 42 46;
+  --on-bar: 229 232 234;
+  --bar-active: 229 232 234;
+  --on-bar-active: 38 42 46;
+  --bar-line: 38 42 46;
+  --panel: 38 42 46;
+  --pale: 229 232 234;
+  --on-pale: 38 42 46;
+  --night: 15 17 19;
+  --call-bar: 31 34 37;
+  --tile: 54 59 64;
+  --tile-2: 72 77 81;
+  --tile-3: 43 47 51;
+  --tile-hover: 82 86 91;
+  --speaker: 243 186 30;
+  --wood: 243 186 30;
+  --wood-light: 255 228 138;
+  --wood-edge: 150 112 10;
+  --on-wood: 15 17 19;
+  --cut-light: 255 228 138;
+  --cut-dark: 15 17 19;
+  --shadow: 9 10 11;
+  --focus: 31 122 224;
+  --material: url('/images/wood-graphite.jpg');
+}
+
+/* White and cobalt */
+[data-theme='cobalt'] {
+  --surface: 255 255 255;
+  --field: 255 255 255;
+  --ink: 12 24 54;
+  --muted: 74 88 116;
+  --faint: 146 155 172;
+  --line: 203 213 228;
+  --primary: 30 77 196;
+  --primary-hover: 62 102 204;
+  --on-primary: 255 255 255;
+  --soft: 222 232 252;
+  --soft-hover: 199 213 245;
+  --accent: 36 89 219;
+  --on-accent: 255 255 255;
+  --danger: 179 32 47;
+  --wall-1: 255 255 255;
+  --wall-2: 244 246 249;
+  --wall-3: 227 232 238;
+  --wall-4: 216 223 231;
+  --on-wall: 16 29 58;
+  --cta: 30 77 196;
+  --on-cta: 255 255 255;
+  --bar: 255 255 255;
+  --bar-side: 234 240 253;
+  --on-bar: 12 24 54;
+  --bar-active: 30 77 196;
+  --on-bar-active: 255 255 255;
+  --bar-line: 203 213 228;
+  --panel: 30 77 196;
+  --pale: 222 232 252;
+  --on-pale: 30 77 196;
+  --night: 12 24 54;
+  --call-bar: 16 36 85;
+  --tile: 22 53 132;
+  --tile-2: 43 71 143;
+  --tile-3: 18 42 106;
+  --tile-hover: 55 81 149;
+  --speaker: 143 178 255;
+  --wood: 36 89 219;
+  --wood-light: 143 178 255;
+  --wood-edge: 18 54 143;
+  --on-wood: 255 255 255;
+  --cut-light: 18 54 143;
+  --cut-dark: 11 32 86;
+  --shadow: 45 56 78;
+  --focus: 31 122 224;
+  --material: url('/images/wood-cobalt.jpg');
+}
+
+/* Sky and tomato */
+[data-theme='sky'] {
+  --surface: 255 255 255;
+  --field: 255 255 255;
+  --ink: 11 30 48;
+  --muted: 71 94 116;
+  --faint: 145 158 172;
+  --line: 198 215 229;
+  --primary: 28 65 99;
+  --primary-hover: 60 92 121;
+  --on-primary: 255 255 255;
+  --soft: 219 234 246;
+  --soft-hover: 196 214 228;
+  --accent: 207 63 42;
+  --on-accent: 255 255 255;
+  --danger: 179 32 47;
+  --wall-1: 233 244 252;
+  --wall-2: 211 231 246;
+  --wall-3: 187 216 237;
+  --wall-4: 173 206 230;
+  --on-wall: 18 39 59;
+  --cta: 28 65 99;
+  --on-cta: 255 255 255;
+  --bar: 255 255 255;
+  --bar-side: 232 241 249;
+  --on-bar: 11 30 48;
+  --bar-active: 28 65 99;
+  --on-bar-active: 255 255 255;
+  --bar-line: 198 215 229;
+  --panel: 28 65 99;
+  --pale: 219 234 246;
+  --on-pale: 28 65 99;
+  --night: 11 30 48;
+  --call-bar: 15 38 59;
+  --tile: 20 49 76;
+  --tile-2: 41 68 92;
+  --tile-3: 16 39 61;
+  --tile-hover: 53 78 101;
+  --speaker: 255 163 145;
+  --wood: 207 63 42;
+  --wood-light: 255 163 145;
+  --wood-edge: 143 38 22;
+  --on-wood: 255 255 255;
+  --cut-light: 143 38 22;
+  --cut-dark: 86 23 13;
+  --shadow: 44 60 75;
+  --focus: 31 122 224;
+  --material: url('/images/wood-sky.jpg');
+}
+
+/* Light grey and walnut */
+[data-theme='walnut'] {
+  --surface: 255 255 255;
+  --field: 255 255 255;
+  --ink: 26 18 13;
+  --muted: 102 90 83;
+  --faint: 163 156 152;
+  --line: 214 210 207;
+  --primary: 62 44 34;
+  --primary-hover: 89 74 65;
+  --on-primary: 255 255 255;
+  --soft: 232 228 225;
+  --soft-hover: 212 206 202;
+  --accent: 135 88 58;
+  --on-accent: 255 255 255;
+  --danger: 179 32 47;
+  --wall-1: 248 249 249;
+  --wall-2: 235 237 237;
+  --wall-3: 216 219 219;
+  --wall-4: 205 209 209;
+  --on-wall: 35 27 22;
+  --cta: 62 44 34;
+  --on-cta: 255 255 255;
+  --bar: 255 255 255;
+  --bar-side: 240 237 236;
+  --on-bar: 26 18 13;
+  --bar-active: 62 44 34;
+  --on-bar-active: 255 255 255;
+  --bar-line: 214 210 207;
+  --panel: 62 44 34;
+  --pale: 232 228 225;
+  --on-pale: 62 44 34;
+  --night: 26 18 13;
+  --call-bar: 34 24 18;
+  --tile: 46 32 25;
+  --tile-2: 65 52 46;
+  --tile-3: 37 26 20;
+  --tile-hover: 75 63 57;
+  --speaker: 201 156 123;
+  --wood: 135 88 58;
+  --wood-light: 201 156 123;
+  --wood-edge: 69 42 25;
+  --on-wood: 255 255 255;
+  --cut-light: 69 42 25;
+  --cut-dark: 41 25 15;
+  --shadow: 53 53 56;
+  --focus: 31 122 224;
+  --material: url('/images/wood-walnut.jpg');
+}
+
+/* Wine and cherry wood */
+[data-theme='wine'] {
+  --surface: 255 255 255;
+  --field: 255 255 255;
+  --ink: 43 7 16;
+  --muted: 122 70 80;
+  --faint: 175 144 150;
+  --line: 219 207 209;
+  --primary: 74 14 28;
+  --primary-hover: 99 48 60;
+  --on-primary: 255 255 255;
+  --soft: 240 220 217;
+  --soft-hover: 220 195 194;
+  --accent: 226 176 127;
+  --on-accent: 43 7 16;
+  --danger: 179 32 47;
+  --wall-1: 116 32 47;
+  --wall-2: 86 18 33;
+  --wall-3: 61 10 22;
+  --wall-4: 50 8 18;
+  --on-wall: 240 220 217;
+  --cta: 240 220 217;
+  --on-cta: 74 14 28;
+  --bar: 74 14 28;
+  --bar-side: 74 14 28;
+  --on-bar: 240 220 217;
+  --bar-active: 240 220 217;
+  --on-bar-active: 74 14 28;
+  --bar-line: 74 14 28;
+  --panel: 74 14 28;
+  --pale: 240 220 217;
+  --on-pale: 74 14 28;
+  --night: 43 7 16;
+  --call-bar: 74 14 28;
+  --tile: 90 26 41;
+  --tile-2: 105 47 60;
+  --tile-3: 72 21 33;
+  --tile-hover: 113 58 71;
+  --speaker: 226 176 127;
+  --wood: 226 176 127;
+  --wood-light: 255 227 194;
+  --wood-edge: 143 92 51;
+  --on-wood: 59 10 22;
+  --cut-light: 255 227 194;
+  --cut-dark: 26 2 6;
+  --shadow: 28 3 9;
+  --focus: 181 106 42;
+  --material: url('/images/wood-cherry.jpg');
+}

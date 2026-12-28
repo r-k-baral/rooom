@@ -25,7 +25,7 @@ const getMonth = (today: Date) => {
 const pick = (isPicked: boolean) =>
   cn(
     'min-h-11 text-base tabular-nums transition-colors',
-    isPicked ? 'bg-wine text-white' : 'enabled:hover:bg-blush',
+    isPicked ? 'bg-primary text-on-primary' : 'enabled:hover:bg-soft',
   );
 
 /** A calendar visitors can press. It creates nothing. */
@@ -66,7 +66,7 @@ const SchedulePreview = () => {
               aria-pressed={number === day}
               onClick={() => setDay(number)}
               style={number === 1 ? { gridColumnStart: emptyDays + 1 } : undefined}
-              className={cn(pick(number === day), 'disabled:text-[#a98f93]')}
+              className={cn(pick(number === day), 'disabled:text-faint')}
             >
               {number}
             </button>
@@ -87,7 +87,7 @@ const SchedulePreview = () => {
         </div>
       </div>
       <div
-        className="flex flex-col bg-wine p-5 text-white sm:p-8"
+        className="flex flex-col bg-panel p-5 text-white sm:p-8"
         aria-live="polite"
       >
         <h3 className="mb-4 text-lg font-semibold">Upcoming</h3>
@@ -106,12 +106,12 @@ const SchedulePreview = () => {
             ['Guests', 'Sign in to join'],
           ].map(([name, value]) => (
             <div key={name} className="flex-between gap-4 border-b border-white/25 py-3">
-              <dt className="text-blush">{name}</dt>
+              <dt className="text-pale">{name}</dt>
               <dd className="text-right">{value}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-auto pt-7 text-[15px] text-blush">
+        <p className="mt-auto pt-7 text-[15px] text-pale">
           Example. Pick another day or hour to see it change.
         </p>
       </div>

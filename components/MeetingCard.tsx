@@ -42,7 +42,7 @@ const MeetingCard = ({
         {day && (
           <p
             aria-hidden
-            className="flex size-[72px] shrink-0 flex-col items-center justify-center bg-blush text-wine"
+            className="flex size-[72px] shrink-0 flex-col items-center justify-center bg-soft text-primary"
           >
             <span className="display text-[30px] leading-none">
               {day.getDate()}

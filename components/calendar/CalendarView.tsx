@@ -63,7 +63,7 @@ const CalendarView = () => {
 
   const meetings = getMeetings(day);
   const dayTasks = getDayTasks(day);
-  const iconButton = 'flex-center size-12 text-wine transition-colors hover:bg-blush';
+  const iconButton = 'flex-center size-12 text-primary transition-colors hover:bg-soft';
 
   return (
     <>
@@ -71,7 +71,7 @@ const CalendarView = () => {
         <h2 aria-live="polite" className="display mr-auto text-2xl sm:text-3xl">
           {month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
         </h2>
-        <div className="flex border border-wine">
+        <div className="flex border border-primary">
           <button
             type="button"
             aria-label="Month before"
@@ -83,7 +83,7 @@ const CalendarView = () => {
           <button
             type="button"
             onClick={() => showMonth(new Date())}
-            className="border-x border-wine px-4 font-semibold text-wine hover:bg-blush"
+            className="border-x border-primary px-4 font-semibold text-primary hover:bg-soft"
           >
             Today
           </button>
@@ -117,7 +117,7 @@ const CalendarView = () => {
             {WEEKDAYS.map((name) => (
               <p
                 key={name}
-                className="border-b border-r border-line bg-blush/50 py-2 text-center text-[15px] font-semibold"
+                className="border-b border-r border-line bg-soft/50 py-2 text-center text-[15px] font-semibold"
               >
                 {name}
               </p>
@@ -153,21 +153,21 @@ const CalendarView = () => {
                   onClick={() => setDay(key)}
                   className={cn(
                     'flex min-h-[58px] min-w-0 flex-col items-stretch gap-1 border-b border-r border-line p-1.5 text-left transition-colors lg:min-h-[118px]',
-                    key === day ? 'bg-blush' : 'hover:bg-blush/50',
+                    key === day ? 'bg-soft' : 'hover:bg-soft/50',
                     !isSameMonth(date, month) && 'text-muted',
                   )}
                 >
                   <span
                     className={cn(
                       'flex-center size-7 text-[15px] font-semibold tabular-nums max-lg:self-center',
-                      key === today && 'bg-wine text-white',
+                      key === today && 'bg-primary text-on-primary',
                     )}
                   >
                     {date.getDate()}
                   </span>
                   {/* Small screens only show how much there is */}
                   {items.length > 0 && (
-                    <span className="self-center text-xs font-semibold text-wine lg:hidden">
+                    <span className="self-center text-xs font-semibold text-primary lg:hidden">
                       {items.length}
                     </span>
                   )}
@@ -176,7 +176,7 @@ const CalendarView = () => {
                       key={item.id}
                       className={cn(
                         'truncate px-1.5 text-sm max-lg:hidden',
-                        item.isMeeting ? 'bg-wine text-white' : 'bg-wood/60 text-deep',
+                        item.isMeeting ? 'bg-primary text-on-primary' : 'bg-accent/30 text-ink',
                         item.isDone && 'line-through',
                       )}
                     >
@@ -194,16 +194,16 @@ const CalendarView = () => {
           </div>
           <p className="mt-3 flex flex-wrap gap-x-5 text-muted max-lg:hidden">
             <span className="flex items-center gap-2">
-              <span className="size-3 bg-wine" /> Meeting
+              <span className="size-3 bg-primary" /> Meeting
             </span>
             <span className="flex items-center gap-2">
-              <span className="size-3 bg-wood" /> Task
+              <span className="size-3 bg-accent" /> Task
             </span>
           </p>
         </div>
 
         <section aria-label="Chosen day" className="min-w-0">
-          <h2 className="display mb-4 border-b-2 border-wine pb-3 text-2xl">
+          <h2 className="display mb-4 border-b-2 border-primary pb-3 text-2xl">
             {parseDay(day).toLocaleDateString('en-US', {
               weekday: 'long',
               month: 'long',
@@ -213,7 +213,7 @@ const CalendarView = () => {
           {meetings.map((call) => {
             const content = (
               <>
-                <Video className="mt-1 size-5 shrink-0 text-wine" aria-hidden />
+                <Video className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
                 <span className="min-w-0">
                   <span className="line-clamp-3 text-[17px] font-medium [overflow-wrap:anywhere]">
                     {getMeetingTitle(call)}
@@ -233,7 +233,7 @@ const CalendarView = () => {
               <Link
                 key={call.cid}
                 href={getMeetingPath(call.id)}
-                className={cn(row, 'transition-colors hover:bg-blush/60')}
+                className={cn(row, 'transition-colors hover:bg-soft/60')}
               >
                 {content}
               </Link>

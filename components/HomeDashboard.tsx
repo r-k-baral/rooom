@@ -15,7 +15,7 @@ const HomeDashboard = () => {
     <>
       <div className="grid gap-8 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] xl:gap-12">
         <TodayTasks />
-        <div className="flex min-w-0 flex-col bg-wine p-6 text-white sm:p-9">
+        <div className="flex min-w-0 flex-col bg-panel p-6 text-white sm:p-9">
           <Clock />
           <NextMeetings key={listVersion} />
         </div>

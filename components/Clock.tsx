@@ -22,7 +22,7 @@ const Clock = () => {
               minute: '2-digit',
             })}
           </p>
-          <p className="mt-3 text-lg text-blush">
+          <p className="mt-3 text-lg text-pale">
             {now.toLocaleDateString('en-US', {
               weekday: 'long',
               day: 'numeric',

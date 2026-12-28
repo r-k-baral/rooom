@@ -5,7 +5,8 @@ interface InstallEvent extends Event {
   prompt: () => Promise<unknown>;
 }
 
-type InstallWay = 'button' | 'ios' | undefined;
+// 'menu': the browser gives no button, so the person must use its own menu
+type InstallWay = 'button' | 'ios' | 'menu' | undefined;
 
 let installEvent: InstallEvent | undefined;
 const listeners = new Set<() => void>();
@@ -39,7 +40,7 @@ const isIos = () =>
 const getWay = (): InstallWay => {
   if (window.matchMedia('(display-mode: standalone)').matches) return undefined;
   if (installEvent) return 'button';
-  return isIos() ? 'ios' : undefined;
+  return isIos() ? 'ios' : 'menu';
 };
 
 const install = async () => {
@@ -49,8 +50,8 @@ const install = async () => {
   await event?.prompt();
 };
 
-/** `way` is undefined if the app is installed or cannot be installed here. */
+/** `way` is undefined if this window is the installed app. */
 export const useInstallApp = () => {
-  const way = useSyncExternalStore(subscribe, getWay, () => undefined);
+  const way = useSyncExternalStore(subscribe, getWay, () => 'menu' as const);
   return { way, install };
 };

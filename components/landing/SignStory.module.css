@@ -1,6 +1,7 @@
 /* The first screen stays in place while the sign opens */
 .story {
-  height: 330svh;
+  height: 490svh;
+  background: rgb(var(--night));
 }
 
 .screen {
@@ -15,6 +16,10 @@
   visibility: hidden;
 }
 
+.piece {
+  contain: layout style;
+}
+
 .piece,
 .window,
 .tile,
@@ -23,38 +28,43 @@
 }
 
 .letter {
-  filter: drop-shadow(1px 1px 0 #8f5c33) drop-shadow(1px 1px 0 #8f5c33)
-    drop-shadow(1px 1px 0 #8f5c33) drop-shadow(1px 1px 0 #8f5c33)
-    drop-shadow(1px 1px 0 #8f5c33) drop-shadow(9px 14px 9px #1c0309b0);
-}
-
-.letter svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+  will-change: transform;
+  filter: var(
+    --sign-filter,
+    drop-shadow(1px 1px 0 rgb(var(--wood-edge)))
+      drop-shadow(1px 1px 0 rgb(var(--wood-edge)))
+      drop-shadow(1px 1px 0 rgb(var(--wood-edge)))
+      drop-shadow(1px 1px 0 rgb(var(--wood-edge)))
+      drop-shadow(1px 1px 0 rgb(var(--wood-edge)))
+      drop-shadow(9px 14px 9px rgb(var(--shadow) / 0.69))
+  );
 }
 
 .o {
-  background: #e2b07f url('/images/wood-cherry.jpg') -90px -140px / 1100px;
-  box-shadow:
-    inset 1px 1px 0 #ffe3c2,
-    1px 1px 0 #8f5c33,
-    2px 2px 0 #8f5c33,
-    3px 3px 0 #8f5c33,
-    4px 4px 0 #8f5c33,
-    5px 5px 0 #8f5c33,
-    14px 19px 18px #1c0309b0;
+  background-color: var(--material-base, rgb(var(--wood)));
+  background-image: var(--material);
+  background-position: var(--fit-position, -90px -140px);
+  background-size: var(--fit, 1100px);
+  box-shadow: var(
+    --o-shadow,
+    inset 1px 1px 0 rgb(var(--wood-light)),
+    1px 1px 0 rgb(var(--wood-edge)),
+    2px 2px 0 rgb(var(--wood-edge)),
+    3px 3px 0 rgb(var(--wood-edge)),
+    4px 4px 0 rgb(var(--wood-edge)),
+    5px 5px 0 rgb(var(--wood-edge)),
+    14px 19px 18px rgb(var(--shadow) / 0.69)
+  );
 }
 
 .o + .letter + .o {
-  background-position: -300px -420px;
+  background-position: var(--fit-position, -300px -420px);
 }
 
 .window {
   overflow: hidden;
-  background: #2b0710;
-  box-shadow: 0 0 0 1px #7d4e2b;
+  background: rgb(var(--night));
+  box-shadow: var(--window-shadow, 0 0 0 1px rgb(var(--wood-edge)));
 }
 
 .window::after {
@@ -62,9 +72,11 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow:
-    inset 5px 5px 0 #8f5c33,
-    inset 11px 13px 14px #0009;
+  box-shadow: var(
+    --window-inner,
+    inset 5px 5px 0 rgb(var(--wood-edge)),
+    inset 11px 13px 14px #0009
+  );
   pointer-events: none;
 }
 
@@ -72,25 +84,16 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  container-type: size;
-  background: #5a1a29;
-  color: #f0dcd9;
+  background: rgb(var(--tile));
+  color: rgb(var(--pale));
 }
 
 .tile:nth-child(3n + 2) {
-  background: #6b2938;
+  background: rgb(var(--tile-2));
 }
 
 .tile:nth-child(3n) {
-  background: #481420;
-}
-
-.initials {
-  font-size: calc(var(--size, 64px) * 0.62);
-  font-weight: 500;
-  font-variation-settings: 'FLAR' 100;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  background: rgb(var(--tile-3));
 }
 
 .name {
@@ -101,32 +104,30 @@
   font-size: 15px;
 }
 
-/* A low tile has no room for a name under the initials */
-@container (max-height: 84px) {
-  .name {
-    display: none;
-  }
-}
-
 .muted {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
+  z-index: 1;
+  right: 6px;
+  bottom: 6px;
+  box-sizing: content-box;
+  padding: 4px;
+  background: rgb(var(--night) / 0.85);
   width: 18px;
   height: 18px;
-  color: #e0b9b6;
+  color: rgb(var(--pale));
 }
 
 .speaker::after {
   content: '';
   position: absolute;
   inset: 0;
-  border: 3px solid #e2b07f;
+  border: 3px solid rgb(var(--speaker));
   opacity: var(--speaking, 0);
 }
 
 .sound {
   position: absolute;
+  z-index: 1;
   right: 12px;
   bottom: 12px;
   display: flex;
@@ -138,7 +139,7 @@
 .sound b {
   width: 4px;
   height: 100%;
-  background: #e2b07f;
+  background: rgb(var(--speaker));
   transform-origin: bottom;
 }
 
@@ -146,7 +147,7 @@
   overflow: hidden;
   padding: clamp(18px, 3.4vw, 54px);
   background: #fff;
-  color: #2b0710;
+  color: rgb(var(--night));
   font-size: clamp(14px, 1.25vw, 19px);
 }
 
@@ -160,13 +161,13 @@
   justify-content: space-between;
   gap: 14px;
   padding: 0.72em 0;
-  border-top: 1px solid #dbcfd1;
+  border-top: 1px solid rgb(var(--night) / 0.16);
 }
 
 .document li:nth-child(2) {
   margin: 0 -12px;
   padding-inline: 12px;
-  background: #f0dcd9;
+  background: rgb(var(--night) / 0.09);
 }
 
 .bar {
@@ -198,7 +199,7 @@
   place-items: center;
   width: 52px;
   height: 48px;
-  background: #5a1a29;
+  background: rgb(var(--tile));
 }
 
 .controls span:last-child {
@@ -251,5 +252,49 @@
 
   .screen {
     position: relative;
+  }
+}
+
+/* Moved and scaled by the story, so it needs no size from its tile */
+.person {
+  position: absolute;
+  top: 0;
+  left: 50%;
+}
+.person svg,
+.walker svg {
+  filter: var(--people, none);
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.label {
+  bottom: 6px;
+  left: 6px;
+  padding: 1px 8px;
+  background: rgb(var(--night) / 0.85);
+}
+.lane {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.walker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+@media (max-width: 759px), (max-width: 899px) and (orientation: portrait) {
+  .story {
+    height: 420svh;
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 499px) {
+  .story {
+    height: auto;
   }
 }

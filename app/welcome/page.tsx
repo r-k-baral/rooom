@@ -37,9 +37,9 @@ export default function WelcomePage() {
       </section>
 
       <section
-        className={`${SECTION} grid items-center gap-10 bg-blush lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-[5vw]`}
+        className={`${SECTION} grid items-center gap-10 bg-soft lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-[5vw]`}
       >
-        <div className="wood flex min-h-[clamp(230px,30vw,440px)] flex-col justify-between gap-10 p-[clamp(22px,3vw,48px)]">
+        <div className="plate flex min-h-[clamp(230px,30vw,440px)] flex-col justify-between gap-10 p-[clamp(22px,3vw,48px)]">
           <p className="text-lg font-semibold">Personal room</p>
           <h2 className="display engraved text-[clamp(44px,7.4vw,122px)] leading-[.95]">
             Your name here
@@ -79,7 +79,7 @@ export default function WelcomePage() {
             Log in
           </Link>
         </div>
-        <footer className="flex-between gap-5 border-t border-white/25 py-6">
+        <footer className="flex-between gap-5 border-t border-on-wall/25 py-6">
           <RoomSign className="w-[92px]" />
           <span>Video meetings in your browser</span>
         </footer>

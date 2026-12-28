@@ -1,7 +1,7 @@
 // Shows a friendly page without internet, and opens the app from a reminder.
 // It never stores meetings, tasks or notes on the device.
 // Change the number when offline.html changes.
-const CACHE = 'room-offline-1';
+const CACHE = 'room-offline-2';
 const OFFLINE_PAGE = '/offline.html';
 
 self.addEventListener('install', (event) => {

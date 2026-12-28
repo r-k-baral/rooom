@@ -134,7 +134,7 @@ const NoteEditor = ({ note, onSaved }: NoteEditorProps) => {
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-white text-deep">
+    <div className="flex h-full min-h-0 flex-col bg-surface text-ink">
       <input
         aria-label="Title"
         placeholder="Title"
@@ -151,7 +151,7 @@ const NoteEditor = ({ note, onSaved }: NoteEditorProps) => {
         maxLength={NOTE_LIMITS.body}
         value={body}
         onChange={(e) => setBody(e.target.value)}
-        className="min-h-[160px] w-full flex-1 resize-none border-y border-line bg-[repeating-linear-gradient(#fff_0_31px,#f0dcd9_31px_32px)] px-4 text-base leading-8 [background-attachment:local] placeholder:text-muted"
+        className="min-h-[160px] w-full flex-1 resize-none border-y border-line ruled px-4 text-base leading-8 [background-attachment:local] placeholder:text-muted"
       />
       <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 p-3">
         <Button size="sm" onClick={makeTasks} disabled={isAdding}>

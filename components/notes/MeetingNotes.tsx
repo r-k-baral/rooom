@@ -36,15 +36,15 @@ const MeetingNotes = ({ meetingId, title, onClose }: MeetingNotesProps) => {
   return (
     <section
       aria-label="Meeting notes"
-      className="flex h-full flex-col bg-white text-deep"
+      className="flex h-full flex-col bg-surface text-ink"
     >
-      <div className="flex-between shrink-0 border-b border-line bg-blush pl-4">
+      <div className="flex-between shrink-0 border-b border-line bg-soft pl-4">
         <h2 className="font-semibold">My notes, only for me</h2>
         <button
           type="button"
           aria-label="Close notes"
           onClick={onClose}
-          className="flex-center size-11 text-wine hover:bg-white"
+          className="flex-center size-11 text-primary hover:bg-surface"
         >
           <X className="size-5" aria-hidden />
         </button>

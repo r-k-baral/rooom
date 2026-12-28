@@ -24,12 +24,12 @@ const HomeCard = ({
     className={cn(
       'group flex w-full text-left',
       isMain
-        ? 'wood min-h-[220px] flex-col justify-between gap-8 p-6 transition-transform duration-200 active:translate-x-[3px] active:translate-y-[3px] sm:min-h-[270px] sm:p-8'
-        : 'items-center gap-5 border-b border-line py-5 transition-colors hover:bg-blush sm:px-3',
+        ? 'plate min-h-[220px] flex-col justify-between gap-8 p-6 transition-transform duration-200 active:translate-x-[3px] active:translate-y-[3px] sm:min-h-[270px] sm:p-8'
+        : 'items-center gap-5 border-b border-line py-5 transition-colors hover:bg-soft sm:px-3',
     )}
   >
     <Icon
-      className={cn('shrink-0', isMain ? 'size-10' : 'size-7 text-wine')}
+      className={cn('shrink-0', isMain ? 'size-10' : 'size-7 text-primary')}
       strokeWidth={1.6}
       aria-hidden
     />
@@ -53,7 +53,7 @@ const HomeCard = ({
     </span>
     {!isMain && (
       <ArrowRight
-        className="size-6 shrink-0 text-wine transition-transform group-hover:translate-x-1"
+        className="size-6 shrink-0 text-primary transition-transform group-hover:translate-x-1"
         strokeWidth={1.8}
         aria-hidden
       />
